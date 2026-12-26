@@ -66,6 +66,28 @@ export function handleApiError(error: unknown): NextResponse {
     );
   }
 
+  if (error instanceof Prisma.PrismaClientInitializationError) {
+    const msg = error.message || "";
+    if (msg.includes("DATABASE_URL")) {
+      return NextResponse.json(
+        {
+          error:
+            "Database is not configured on this server (missing DATABASE_URL in environment variables).",
+          code: "DB_NOT_CONFIGURED",
+        },
+        { status: 503 }
+      );
+    }
+    return NextResponse.json(
+      {
+        error:
+          "Database connection failed. Verify DATABASE_URL and ensure PostgreSQL is reachable.",
+        code: "DB_UNREACHABLE",
+      },
+      { status: 503 }
+    );
+  }
+
   if (error instanceof Prisma.PrismaClientKnownRequestError) {
     if (error.code === "P2002") {
       return NextResponse.json(
@@ -79,6 +101,29 @@ export function handleApiError(error: unknown): NextResponse {
         { status: 404 }
       );
     }
+    if (error.code === "P2021" || error.code === "P2022") {
+      return NextResponse.json(
+        {
+          error:
+            "Database schema is not initialized. Run prisma migrate deploy and seed on your production database.",
+          code: "DB_SCHEMA_MISSING",
+        },
+        { status: 503 }
+      );
+    }
+  }
+
+  if (
+    error instanceof Error &&
+    error.message.startsWith("Invalid environment configuration:")
+  ) {
+    return NextResponse.json(
+      {
+        error: error.message,
+        code: "ENV_MISCONFIGURED",
+      },
+      { status: 503 }
+    );
   }
 
   console.error("[API_ERROR]", error instanceof Error ? error.message : "Unknown error");
