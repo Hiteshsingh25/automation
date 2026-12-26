@@ -60,7 +60,6 @@ export default function BusinessSettingsPage() {
   const [role, setRole] = useState<"AGENT" | "OWNER">("AGENT");
   const [saving, setSaving] = useState(false);
 
-  // WhatsApp test send state
   const [testMode, setTestMode] = useState<"template" | "text">("template");
   const [testText, setTestText] = useState(
     "Hello from WaFlow Phase 2 test connection!"
@@ -191,8 +190,10 @@ export default function BusinessSettingsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">Team & WhatsApp Connection</h1>
-        <p className="text-sm text-slate-500">
+        <h1 className="wf-page-title text-3xl sm:text-4xl text-[#2B1233]">
+          Team & WhatsApp Connection
+        </h1>
+        <p className="text-sm font-medium text-[#2B1233]/80">
           Manage workspace members and the Phase 2 Meta test connection.
         </p>
       </div>
@@ -205,14 +206,14 @@ export default function BusinessSettingsPage() {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <CardTitle className="flex items-center gap-2">
-                <Smartphone className="h-4 w-4 text-emerald-600" />
+                <Smartphone className="h-4 w-4 text-[#2B1233]" />
                 WhatsApp Connection
               </CardTitle>
               <CardDescription className="mt-1">
                 Meta Test Number — Development Only (Phase 2). Self-serve Embedded Signup comes in Phase 3.
               </CardDescription>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 flex-wrap">
               <Badge variant="info">Meta Test Number — Development Only</Badge>
               <Badge
                 variant={
@@ -232,40 +233,42 @@ export default function BusinessSettingsPage() {
           {waState && (
             <>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-                <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
-                  <div className="text-slate-500">Graph API Version</div>
-                  <div className="font-mono font-semibold text-slate-900 mt-0.5">
+                <div className="border-2 border-[#2B1233] bg-[#FBEFE6] p-3">
+                  <div className="font-bold uppercase text-[#2B1233]/75">Graph API Version</div>
+                  <div className="font-mono font-bold text-[#2B1233] mt-0.5">
                     {waState.envReadiness.graphApiVersion}
                   </div>
                 </div>
-                <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
-                  <div className="text-slate-500">Phone Number ID</div>
-                  <div className="font-mono font-semibold text-slate-900 mt-0.5 truncate">
+                <div className="border-2 border-[#2B1233] bg-[#FBEFE6] p-3">
+                  <div className="font-bold uppercase text-[#2B1233]/75">Phone Number ID</div>
+                  <div className="font-mono font-bold text-[#2B1233] mt-0.5 truncate">
                     {waState.connection?.phoneNumberId ||
                       waState.envReadiness.testPhoneNumberId ||
                       "Not set in .env"}
                   </div>
                 </div>
-                <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
-                  <div className="text-slate-500">WABA ID</div>
-                  <div className="font-mono font-semibold text-slate-900 mt-0.5 truncate">
+                <div className="border-2 border-[#2B1233] bg-[#FBEFE6] p-3">
+                  <div className="font-bold uppercase text-[#2B1233]/75">WABA ID</div>
+                  <div className="font-mono font-bold text-[#2B1233] mt-0.5 truncate">
                     {waState.connection?.wabaId ||
                       waState.envReadiness.testWabaId ||
                       "Not set in .env"}
                   </div>
                 </div>
-                <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
-                  <div className="text-slate-500">Allowed Test Recipient</div>
-                  <div className="font-mono font-semibold text-slate-900 mt-0.5">
+                <div className="border-2 border-[#2B1233] bg-[#FBEFE6] p-3">
+                  <div className="font-bold uppercase text-[#2B1233]/75">
+                    Allowed Test Recipient
+                  </div>
+                  <div className="font-mono font-bold text-[#2B1233] mt-0.5">
                     {waState.envReadiness.maskedTestRecipient || "Not set in .env"}
                   </div>
                 </div>
               </div>
 
-              <div className="text-xs text-slate-600 space-y-1">
+              <div className="text-xs font-medium text-[#2B1233] space-y-1">
                 <div>
                   <strong>Webhook Callback URL:</strong>{" "}
-                  <code className="bg-slate-100 px-1.5 py-0.5 rounded">
+                  <code className="bg-[#FBEFE6] border border-[#2B1233] px-1.5 py-0.5">
                     {waState.envReadiness.webhookCallbackUrl}
                   </code>
                 </div>
@@ -276,7 +279,7 @@ export default function BusinessSettingsPage() {
                     : "None yet"}
                 </div>
                 {waState.connection?.lastError && (
-                  <div className="text-rose-700">
+                  <div className="bg-[#2B1233] text-[#FF7A2F] px-2.5 py-1 border-2 border-[#2B1233]">
                     <strong>Last Error:</strong> {waState.connection.lastError}
                   </div>
                 )}
@@ -316,9 +319,9 @@ export default function BusinessSettingsPage() {
 
               <form
                 onSubmit={handleTestSend}
-                className="pt-4 border-t border-slate-200 space-y-3"
+                className="pt-4 border-t-2 border-[#2B1233]/20 space-y-3"
               >
-                <div className="text-sm font-semibold text-slate-900">
+                <div className="text-sm font-bold uppercase text-[#2B1233]">
                   Send Test Message (Restricted to Configured Test Recipient)
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -334,9 +337,7 @@ export default function BusinessSettingsPage() {
                   </div>
                   <div className="sm:col-span-2">
                     <Label>
-                      {testMode === "template"
-                        ? "Template"
-                        : "Test Text Content"}
+                      {testMode === "template" ? "Template" : "Test Text Content"}
                     </Label>
                     {testMode === "template" ? (
                       <Input value="hello_world (en_US)" disabled />
@@ -359,11 +360,11 @@ export default function BusinessSettingsPage() {
               </form>
 
               {waState.recentWebhookEvents.length > 0 && (
-                <div className="pt-4 border-t border-slate-200 space-y-2">
-                  <div className="text-xs font-semibold text-slate-700">
+                <div className="pt-4 border-t-2 border-[#2B1233]/20 space-y-2">
+                  <div className="text-xs font-bold uppercase text-[#2B1233]">
                     Recent Webhook Events
                   </div>
-                  <div className="divide-y divide-slate-100 rounded-lg border border-slate-200">
+                  <div className="divide-y-2 divide-[#2B1233]/15 border-2 border-[#2B1233]">
                     {waState.recentWebhookEvents.map((ev) => (
                       <div
                         key={ev.id}
@@ -381,14 +382,16 @@ export default function BusinessSettingsPage() {
                           >
                             {ev.status}
                           </Badge>
-                          <span className="font-mono text-slate-700 truncate">
+                          <span className="font-mono font-bold text-[#2B1233] truncate">
                             {ev.eventType}
                           </span>
                           {ev.errorMessage && (
-                            <span className="text-rose-600 truncate">{ev.errorMessage}</span>
+                            <span className="font-bold text-[#2B1233] bg-[#FF7A2F]/40 px-1 truncate">
+                              {ev.errorMessage}
+                            </span>
                           )}
                         </div>
-                        <span className="text-slate-400 shrink-0">
+                        <span className="font-bold text-[#2B1233]/70 shrink-0">
                           {formatRelativeTime(ev.receivedAt)}
                         </span>
                       </div>
@@ -453,18 +456,18 @@ export default function BusinessSettingsPage() {
           <CardHeader>
             <CardTitle>Workspace Members ({members.length})</CardTitle>
           </CardHeader>
-          <CardContent className="divide-y divide-slate-100 p-0">
+          <CardContent className="divide-y-2 divide-[#2B1233]/15 p-0">
             {members.map((m) => (
               <div key={m.id} className="px-5 py-3.5 flex items-center justify-between gap-3">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="font-medium text-sm text-slate-900">{m.user.name}</span>
+                    <span className="font-bold text-sm text-[#2B1233]">{m.user.name}</span>
                     <Badge variant="info">{m.role}</Badge>
                     <Badge variant={m.status === "ACTIVE" ? "success" : "default"}>
                       {m.status}
                     </Badge>
                   </div>
-                  <div className="text-xs text-slate-500">{m.user.email}</div>
+                  <div className="text-xs font-medium text-[#2B1233]/75">{m.user.email}</div>
                 </div>
                 <Button size="sm" variant="outline" onClick={() => toggleMember(m)}>
                   {m.status === "ACTIVE" ? "Disable" : "Enable"}

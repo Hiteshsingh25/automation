@@ -3,20 +3,25 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 cursor-pointer",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[6px] border-2 border-[#2B1233] text-sm font-bold transition-[transform,box-shadow,background-color,color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A2F] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 cursor-pointer",
   {
     variants: {
       variant: {
-        default: "bg-emerald-600 text-white hover:bg-emerald-700 shadow-xs",
-        secondary: "bg-slate-100 text-slate-900 hover:bg-slate-200 border border-slate-200",
-        outline: "border border-slate-300 bg-white text-slate-800 hover:bg-slate-50",
-        ghost: "text-slate-700 hover:bg-slate-100",
-        destructive: "bg-rose-600 text-white hover:bg-rose-700",
+        default:
+          "bg-[#FF7A2F] text-[#2B1233] shadow-[4px_4px_0_#2B1233] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#2B1233] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none",
+        secondary:
+          "bg-[#B9A5F0] text-[#2B1233] hover:bg-[#a990ea]",
+        outline:
+          "bg-[#FBEFE6] text-[#2B1233] hover:bg-white",
+        ghost:
+          "border-transparent text-[#2B1233] hover:border-[#2B1233] hover:bg-[#FBEFE6]",
+        destructive:
+          "bg-[#2B1233] text-[#FF7A2F] hover:bg-[#3e1b49]",
       },
       size: {
-        default: "h-9 px-4 py-2",
-        sm: "h-8 rounded-md px-3 text-xs",
-        lg: "h-10 rounded-lg px-5",
+        default: "h-10 px-4 py-2",
+        sm: "h-8 px-3 text-xs",
+        lg: "h-11 px-6 text-base",
         icon: "h-9 w-9",
       },
     },

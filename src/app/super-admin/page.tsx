@@ -72,10 +72,10 @@ export default function SuperAdminOverviewPage() {
   if (!data) {
     return (
       <div className="space-y-4">
-        <div className="h-8 w-56 bg-slate-200 rounded animate-pulse" />
+        <div className="h-10 w-56 bg-[#B9A5F0]/50 border-2 border-[#2B1233] animate-pulse" />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="h-28 rounded-xl bg-slate-200 animate-pulse" />
+            <div key={i} className="h-28 border-2 border-[#2B1233] bg-white animate-pulse" />
           ))}
         </div>
       </div>
@@ -88,24 +88,28 @@ export default function SuperAdminOverviewPage() {
       value: data.metrics.totalBusinesses,
       icon: Building2,
       sub: `${data.metrics.activeBusinesses} active`,
+      bg: "bg-[#FF7A2F]",
     },
     {
       label: "Active Workspaces",
       value: data.metrics.activeBusinesses,
       icon: CheckCircle2,
       sub: `${data.metrics.suspendedBusinesses} suspended`,
+      bg: "bg-white",
     },
     {
-      label: "Simulator Conversations",
+      label: "Simulator Chats",
       value: data.metrics.totalConversations,
       icon: Smartphone,
       sub: `${data.metrics.totalLeads} leads captured`,
+      bg: "bg-[#B9A5F0]",
     },
     {
       label: "Total Messages",
       value: data.metrics.totalMessages,
       icon: MessageSquare,
       sub: `${data.metrics.totalTickets} support tickets`,
+      bg: "bg-white",
     },
   ];
 
@@ -113,14 +117,16 @@ export default function SuperAdminOverviewPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Platform Overview</h1>
-          <p className="text-sm text-slate-500">
+          <h1 className="wf-page-title text-3xl sm:text-4xl text-[#2B1233]">
+            Platform Overview
+          </h1>
+          <p className="text-sm font-medium text-[#2B1233]/80">
             Manage multi-tenant businesses, demo simulators, and platform activity.
           </p>
         </div>
         <Link
           href="/super-admin/businesses/new"
-          className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium px-4 py-2"
+          className="wf-btn-primary-on-light px-4 py-2 text-sm"
         >
           <Plus className="h-4 w-4" />
           Create Business
@@ -139,14 +145,14 @@ export default function SuperAdminOverviewPage() {
         {statCards.map((s) => {
           const Icon = s.icon;
           return (
-            <Card key={s.label}>
+            <Card key={s.label} className={s.bg}>
               <CardContent className="pt-5">
-                <div className="flex items-center justify-between text-slate-500 text-xs font-medium">
+                <div className="flex items-center justify-between text-[#2B1233] text-xs font-bold uppercase tracking-wide">
                   <span>{s.label}</span>
-                  <Icon className="h-4 w-4 text-emerald-600" />
+                  <Icon className="h-4 w-4 text-[#2B1233]" />
                 </div>
-                <div className="mt-2 text-2xl font-bold text-slate-900">{s.value}</div>
-                <div className="mt-1 text-xs text-slate-500">{s.sub}</div>
+                <div className="wf-display-num text-4xl text-[#2B1233] mt-2">{s.value}</div>
+                <div className="mt-1 text-xs font-bold text-[#2B1233]/80">{s.sub}</div>
               </CardContent>
             </Card>
           );
@@ -160,21 +166,27 @@ export default function SuperAdminOverviewPage() {
               <CardTitle>Recent Businesses</CardTitle>
               <CardDescription>Click a workspace to manage or open in support mode.</CardDescription>
             </div>
-            <Link href="/super-admin/businesses" className="text-xs font-medium text-emerald-700 hover:underline">
+            <Link
+              href="/super-admin/businesses"
+              className="text-xs font-bold uppercase underline text-[#2B1233]"
+            >
               View all
             </Link>
           </CardHeader>
-          <CardContent className="divide-y divide-slate-100 p-0">
+          <CardContent className="divide-y-2 divide-[#2B1233]/15 p-0">
             {data.recentBusinesses.length === 0 ? (
-              <div className="p-6 text-sm text-slate-500">No businesses created yet.</div>
+              <div className="p-6 text-sm font-medium">No businesses created yet.</div>
             ) : (
               data.recentBusinesses.map((biz) => (
-                <div key={biz.id} className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div
+                  key={biz.id}
+                  className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                >
                   <div>
                     <div className="flex items-center gap-2 flex-wrap">
                       <Link
                         href={`/super-admin/businesses/${biz.id}`}
-                        className="font-medium text-sm text-slate-900 hover:text-emerald-700"
+                        className="font-bold text-sm text-[#2B1233] hover:underline"
                       >
                         {biz.name}
                       </Link>
@@ -183,7 +195,7 @@ export default function SuperAdminOverviewPage() {
                       </Badge>
                       <Badge variant="default">{biz.planTier}</Badge>
                     </div>
-                    <div className="text-xs text-slate-500 mt-1">
+                    <div className="text-xs font-medium text-[#2B1233]/75 mt-1">
                       {biz.profile?.category || "General"} · {biz._count.conversations} chats ·{" "}
                       {biz._count.messages} msgs · {biz._count.knowledgeItems} knowledge items
                     </div>
@@ -192,14 +204,14 @@ export default function SuperAdminOverviewPage() {
                     <Link
                       href={`/demo/${biz.slug}`}
                       target="_blank"
-                      className="inline-flex items-center gap-1 text-xs font-medium rounded-md border border-slate-200 px-2.5 py-1.5 hover:bg-slate-50 text-slate-700"
+                      className="inline-flex items-center gap-1 text-xs font-bold rounded-[6px] border-2 border-[#2B1233] bg-[#FBEFE6] px-2.5 py-1.5 hover:bg-[#B9A5F0] text-[#2B1233]"
                     >
-                      <Smartphone className="h-3.5 w-3.5 text-emerald-600" />
+                      <Smartphone className="h-3.5 w-3.5" />
                       Simulator
                     </Link>
                     <Link
                       href={`/app/${biz.slug}/dashboard`}
-                      className="inline-flex items-center gap-1 text-xs font-medium rounded-md bg-slate-900 text-white px-2.5 py-1.5 hover:bg-slate-800"
+                      className="inline-flex items-center gap-1 text-xs font-bold rounded-[6px] border-2 border-[#2B1233] bg-[#2B1233] text-[#FBEFE6] px-2.5 py-1.5 hover:bg-[#FF7A2F] hover:text-[#2B1233]"
                     >
                       Open
                       <ExternalLink className="h-3 w-3" />
@@ -218,15 +230,18 @@ export default function SuperAdminOverviewPage() {
           </CardHeader>
           <CardContent className="space-y-3">
             {data.recentAuditLogs.length === 0 ? (
-              <div className="text-sm text-slate-500 flex items-center gap-2">
+              <div className="text-sm font-medium flex items-center gap-2">
                 <PauseCircle className="h-4 w-4" />
                 No recent audit events.
               </div>
             ) : (
               data.recentAuditLogs.map((log) => (
-                <div key={log.id} className="text-xs border-b border-slate-100 pb-2.5 last:border-0">
-                  <div className="font-medium text-slate-800">{log.action}</div>
-                  <div className="text-slate-500">
+                <div
+                  key={log.id}
+                  className="text-xs border-b-2 border-[#2B1233]/15 pb-2.5 last:border-0"
+                >
+                  <div className="font-bold text-[#2B1233]">{log.action}</div>
+                  <div className="font-medium text-[#2B1233]/75">
                     {log.business ? `${log.business.name} · ` : ""}
                     {log.actor?.name || "System"} · {formatRelativeTime(log.createdAt)}
                   </div>

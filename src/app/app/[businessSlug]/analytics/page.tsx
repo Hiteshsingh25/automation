@@ -41,10 +41,14 @@ export default function BusinessAnalyticsPage() {
   }, [businessSlug]);
 
   if (error) return <Alert variant="error">{error}</Alert>;
-  if (!data) return <div className="h-56 bg-slate-200 rounded-xl animate-pulse" />;
+  if (!data) return <div className="h-56 border-2 border-[#2B1233] bg-white animate-pulse" />;
 
   const totalHandledThisMonth = data.usageByEvent
-    .filter((u) => ["SIMULATOR_MESSAGE", "BOT_REPLY", "AGENT_REPLY"].includes(u.eventType))
+    .filter((u) =>
+      ["SIMULATOR_MESSAGE", "WHATSAPP_MESSAGE", "BOT_REPLY", "AGENT_REPLY"].includes(
+        u.eventType
+      )
+    )
     .reduce((acc, u) => acc + u.count, 0);
 
   const pct = Math.min(
@@ -55,8 +59,10 @@ export default function BusinessAnalyticsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">Workspace Analytics</h1>
-        <p className="text-sm text-slate-500">
+        <h1 className="wf-page-title text-3xl sm:text-4xl text-[#2B1233]">
+          Workspace Analytics
+        </h1>
+        <p className="text-sm font-medium text-[#2B1233]/80">
           Usage, automation efficiency, and workflow metrics for period {data.period}.
         </p>
       </div>
@@ -69,9 +75,9 @@ export default function BusinessAnalyticsPage() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="h-3 w-full rounded-full bg-slate-100 overflow-hidden">
+          <div className="h-4 w-full border-2 border-[#2B1233] bg-[#FBEFE6] overflow-hidden">
             <div
-              className="h-full bg-emerald-600 transition-all"
+              className="h-full bg-[#FF7A2F] transition-all"
               style={{ width: `${pct}%` }}
             />
           </div>
@@ -85,12 +91,12 @@ export default function BusinessAnalyticsPage() {
           </CardHeader>
           <CardContent className="space-y-2">
             {data.messagesBySender.length === 0 ? (
-              <p className="text-sm text-slate-500">No messages recorded yet.</p>
+              <p className="text-sm font-medium">No messages recorded yet.</p>
             ) : (
               data.messagesBySender.map((m) => (
                 <div key={m.senderType} className="flex justify-between text-sm">
-                  <span className="text-slate-600">{m.senderType}</span>
-                  <span className="font-semibold text-slate-900">{m.count}</span>
+                  <span className="font-medium text-[#2B1233]/80">{m.senderType}</span>
+                  <span className="font-bold text-[#2B1233]">{m.count}</span>
                 </div>
               ))
             )}
@@ -103,12 +109,12 @@ export default function BusinessAnalyticsPage() {
           </CardHeader>
           <CardContent className="space-y-2">
             {data.conversationsByStatus.length === 0 ? (
-              <p className="text-sm text-slate-500">No conversations yet.</p>
+              <p className="text-sm font-medium">No conversations yet.</p>
             ) : (
               data.conversationsByStatus.map((c) => (
                 <div key={c.status} className="flex justify-between text-sm">
-                  <span className="text-slate-600">{c.status}</span>
-                  <span className="font-semibold text-slate-900">{c.count}</span>
+                  <span className="font-medium text-[#2B1233]/80">{c.status}</span>
+                  <span className="font-bold text-[#2B1233]">{c.count}</span>
                 </div>
               ))
             )}
@@ -121,12 +127,12 @@ export default function BusinessAnalyticsPage() {
           </CardHeader>
           <CardContent className="space-y-2">
             {data.workflowRunsByStatus.length === 0 ? (
-              <p className="text-sm text-slate-500">No workflow runs yet.</p>
+              <p className="text-sm font-medium">No workflow runs yet.</p>
             ) : (
               data.workflowRunsByStatus.map((w) => (
                 <div key={w.status} className="flex justify-between text-sm">
-                  <span className="text-slate-600">{w.status}</span>
-                  <span className="font-semibold text-slate-900">{w.count}</span>
+                  <span className="font-medium text-[#2B1233]/80">{w.status}</span>
+                  <span className="font-bold text-[#2B1233]">{w.count}</span>
                 </div>
               ))
             )}
@@ -138,14 +144,14 @@ export default function BusinessAnalyticsPage() {
         <CardHeader>
           <CardTitle>Top Workflows</CardTitle>
         </CardHeader>
-        <CardContent className="divide-y divide-slate-100 p-0">
+        <CardContent className="divide-y-2 divide-[#2B1233]/15 p-0">
           {data.topWorkflows.map((wf) => (
             <div key={wf.id} className="px-5 py-3 flex items-center justify-between text-sm">
               <div className="flex items-center gap-2">
-                <span className="font-medium text-slate-900">{wf.name}</span>
+                <span className="font-bold text-[#2B1233]">{wf.name}</span>
                 <Badge variant="default">{wf.status}</Badge>
               </div>
-              <span className="text-slate-600">{wf._count.runs} runs</span>
+              <span className="font-bold text-[#2B1233]">{wf._count.runs} runs</span>
             </div>
           ))}
         </CardContent>

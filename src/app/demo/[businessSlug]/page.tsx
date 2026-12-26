@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import {
   Bot,
-  CheckCheck,
   Inbox,
   Plus,
   RotateCcw,
@@ -13,6 +12,7 @@ import {
   Smartphone,
   User,
   AlertTriangle,
+  ArrowLeft,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -192,12 +192,12 @@ export default function DemoSimulatorPage() {
 
   if (error && !data) {
     return (
-      <div className="min-h-screen flex items-center justify-center p-6 bg-slate-100">
-        <div className="max-w-md rounded-xl border border-rose-200 bg-white p-6 text-center space-y-3">
-          <AlertTriangle className="h-8 w-8 text-rose-600 mx-auto" />
-          <h1 className="font-semibold text-slate-900">Simulator Unavailable</h1>
-          <p className="text-sm text-slate-600">{error}</p>
-          <Link href="/" className="text-sm text-emerald-700 underline block">
+      <div className="min-h-screen flex items-center justify-center p-6 bg-[#2B1233]">
+        <div className="max-w-md border-2 border-[#FBEFE6] bg-[#FBEFE6] text-[#2B1233] p-6 text-center space-y-3">
+          <AlertTriangle className="h-8 w-8 text-[#FF7A2F] mx-auto" />
+          <h1 className="wf-page-title text-2xl">Simulator Unavailable</h1>
+          <p className="text-sm font-medium">{error}</p>
+          <Link href="/" className="text-sm font-bold underline block">
             Return Home
           </Link>
         </div>
@@ -207,7 +207,7 @@ export default function DemoSimulatorPage() {
 
   if (!data) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-100 text-sm text-slate-500">
+      <div className="min-h-screen flex items-center justify-center bg-[#2B1233] text-sm font-bold text-[#FBEFE6]">
         Loading Demo Simulator...
       </div>
     );
@@ -216,23 +216,32 @@ export default function DemoSimulatorPage() {
   const isTakeoverActive = data.activeConversation?.automationPaused ?? false;
 
   return (
-    <div className="min-h-screen bg-slate-200/70 flex flex-col">
+    <div className="min-h-screen bg-[#2B1233] flex flex-col">
       {/* Top Demo Banner */}
-      <div className="bg-slate-900 text-slate-100 px-4 py-2 text-xs flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
+      <div className="bg-[#2B1233] text-[#FBEFE6] border-b-2 border-[#FBEFE6]/25 px-4 md:px-8 py-2.5 text-xs flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2.5 flex-wrap">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1 font-bold text-[#FBEFE6] hover:text-[#FF7A2F]"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            Home
+          </Link>
           <Badge variant="warning">Demo / Simulator</Badge>
-          <span>
-            Simulated local WhatsApp conversation for <strong>{data.business.name}</strong>.
-            Messages are NOT sent to real WhatsApp numbers.
+          <span className="font-medium">
+            Simulated local conversation for <strong>{data.business.name}</strong>. Messages
+            stay inside this app.
           </span>
         </div>
         <div className="flex items-center gap-3">
           {data.isMockMode && (
-            <span className="text-amber-300">Mock AI Provider (no OPENAI_API_KEY)</span>
+            <span className="font-bold text-[#B9A5F0]">
+              Mock AI Provider (no OPENAI_API_KEY)
+            </span>
           )}
           <Link
             href={`/app/${data.business.slug}/inbox`}
-            className="inline-flex items-center gap-1 text-emerald-300 hover:underline font-medium"
+            className="inline-flex items-center gap-1.5 border-2 border-[#FBEFE6] bg-[#B9A5F0] text-[#2B1233] px-2.5 py-1 rounded-[6px] font-bold hover:bg-[#FF7A2F] transition-colors"
           >
             <Inbox className="h-3.5 w-3.5" />
             View in Business Inbox
@@ -241,14 +250,16 @@ export default function DemoSimulatorPage() {
       </div>
 
       {/* Main Simulator Frame */}
-      <div className="flex-1 max-w-6xl w-full mx-auto p-3 sm:p-5 flex flex-col">
-        <div className="flex-1 rounded-2xl border border-slate-300 bg-white shadow-sm overflow-hidden grid grid-cols-1 md:grid-cols-12 min-h-[640px]">
+      <div className="flex-1 max-w-6xl w-full mx-auto p-3 sm:p-6 flex flex-col">
+        <div className="flex-1 rounded-[16px] border-2 border-[#FBEFE6] bg-[#FBEFE6] overflow-hidden grid grid-cols-1 md:grid-cols-12 min-h-[640px]">
           {/* Left Panel: Demo Customers */}
-          <aside className="md:col-span-4 border-r border-slate-200 bg-white flex flex-col">
-            <div className="p-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+          <aside className="md:col-span-4 border-b-2 md:border-b-0 md:border-r-2 border-[#2B1233] bg-white flex flex-col">
+            <div className="p-3.5 bg-[#B9A5F0] border-b-2 border-[#2B1233] flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Smartphone className="h-4 w-4 text-emerald-600" />
-                <span className="font-semibold text-sm text-slate-900">Demo Customers</span>
+                <Smartphone className="h-4 w-4 text-[#2B1233]" />
+                <span className="font-bold text-sm uppercase text-[#2B1233]">
+                  Demo Customers
+                </span>
               </div>
               <Button
                 size="sm"
@@ -263,7 +274,7 @@ export default function DemoSimulatorPage() {
             {showNewCustomer && (
               <form
                 onSubmit={handleCreateDemoCustomer}
-                className="p-3 bg-emerald-50/70 border-b border-emerald-200 space-y-2"
+                className="p-3 bg-[#FBEFE6] border-b-2 border-[#2B1233] space-y-2"
               >
                 <Input
                   value={newCustomerName}
@@ -284,10 +295,10 @@ export default function DemoSimulatorPage() {
               </form>
             )}
 
-            <div className="flex-1 divide-y divide-slate-100 overflow-y-auto">
+            <div className="flex-1 divide-y-2 divide-[#2B1233]/15 overflow-y-auto">
               {data.conversations.length === 0 ? (
-                <div className="p-5 text-xs text-slate-500">
-                  No demo conversations yet. Send a message on the right to start one!
+                <div className="p-5 text-xs font-medium text-[#2B1233]/80">
+                  No demo conversations yet. Send a message on the right to start one.
                 </div>
               ) : (
                 data.conversations.map((conv) => (
@@ -299,20 +310,23 @@ export default function DemoSimulatorPage() {
                       loadSimulator(conv.contact.phone);
                     }}
                     className={cn(
-                      "w-full text-left p-3.5 hover:bg-slate-50 cursor-pointer transition-colors",
-                      selectedPhone === conv.contact.phone && "bg-emerald-50"
+                      "w-full text-left p-3.5 hover:bg-[#FBEFE6] cursor-pointer transition-colors",
+                      selectedPhone === conv.contact.phone &&
+                        "bg-[#FF7A2F]/25 border-l-4 border-l-[#2B1233]"
                     )}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-semibold text-sm text-slate-900 truncate">
+                      <span className="font-bold text-sm text-[#2B1233] truncate">
                         {conv.contact.name}
                       </span>
-                      <span className="text-[11px] text-slate-400">
+                      <span className="text-[11px] font-bold text-[#2B1233]/70">
                         {formatRelativeTime(conv.lastMessageAt)}
                       </span>
                     </div>
-                    <div className="text-[11px] text-slate-500">{conv.contact.phone}</div>
-                    <p className="text-xs text-slate-600 mt-1 truncate">
+                    <div className="text-[11px] font-mono text-[#2B1233]/75">
+                      {conv.contact.phone}
+                    </div>
+                    <p className="text-xs text-[#2B1233]/85 mt-1 truncate">
                       {conv.lastMessagePreview || "No messages"}
                     </p>
                     {conv.automationPaused && (
@@ -326,24 +340,22 @@ export default function DemoSimulatorPage() {
             </div>
           </aside>
 
-          {/* Right Panel: Chat Window */}
-          <section className="md:col-span-8 flex flex-col bg-[#efeae2]">
+          {/* Right Panel: WaFlow Bold Blocks Chat Window */}
+          <section className="md:col-span-8 flex flex-col bg-[#FBEFE6]">
             {/* Chat Header */}
-            <div className="px-4 py-3 bg-[#075e54] text-white flex items-center justify-between gap-3">
+            <div className="px-4 py-3.5 bg-[#2B1233] text-[#FBEFE6] border-b-2 border-[#2B1233] flex items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0">
-                <div className="h-9 w-9 rounded-full bg-emerald-400/20 border border-emerald-200/40 flex items-center justify-center shrink-0">
-                  <Bot className="h-5 w-5 text-emerald-100" />
+                <div className="h-9 w-9 rounded-[6px] border-2 border-[#FBEFE6] bg-[#FF7A2F] text-[#2B1233] flex items-center justify-center shrink-0">
+                  <Bot className="h-5 w-5" />
                 </div>
                 <div className="min-w-0">
-                  <div className="flex items-center gap-2">
-                    <span className="font-semibold text-sm truncate">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="font-bold text-sm truncate">
                       {data.business.botDisplayName}
                     </span>
-                    <span className="text-[10px] bg-amber-300 text-slate-900 font-semibold px-2 py-0.5 rounded-full">
-                      Simulator
-                    </span>
+                    <Badge variant="success">Simulator</Badge>
                   </div>
-                  <div className="text-[11px] text-emerald-100 truncate">
+                  <div className="text-[11px] text-[#FBEFE6]/85 truncate">
                     {data.business.name} ·{" "}
                     {isTakeoverActive
                       ? "Human agent handling chat"
@@ -356,9 +368,9 @@ export default function DemoSimulatorPage() {
 
               <Button
                 size="sm"
-                variant="secondary"
+                variant="outline"
                 onClick={handleResetChat}
-                className="bg-white/15 hover:bg-white/25 text-white border-white/20 shrink-0"
+                className="shrink-0"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 Reset Chat
@@ -366,12 +378,11 @@ export default function DemoSimulatorPage() {
             </div>
 
             {/* Messages Area */}
-            <div className="flex-1 p-4 space-y-3 overflow-y-auto max-h-[460px]">
-              {/* Initial Greeting Bubble */}
+            <div className="flex-1 p-4 sm:p-5 space-y-3 overflow-y-auto max-h-[460px] bg-[#FBEFE6]">
               {data.messages.length === 0 && (
                 <div className="flex justify-start">
-                  <div className="max-w-[80%] rounded-xl rounded-tl-none bg-white px-3.5 py-2.5 text-sm text-slate-800 shadow-xs">
-                    <div className="text-[10px] font-semibold text-emerald-700 mb-0.5">
+                  <div className="max-w-[82%] rounded-[16px] border-2 border-[#2B1233] bg-[#B9A5F0] px-4 py-3 text-sm text-[#2B1233]">
+                    <div className="text-[10px] font-bold uppercase tracking-wider mb-1">
                       {data.business.botDisplayName}
                     </div>
                     {data.business.greetingMessage}
@@ -380,9 +391,8 @@ export default function DemoSimulatorPage() {
               )}
 
               {data.messages.map((msg) => {
-                // Note: from the customer's perspective in simulator:
-                // INBOUND (customer) is on the right (sent by customer), OUTBOUND (bot/agent) is on the left!
                 const isCustomer = msg.direction === "INBOUND";
+                const isAgent = msg.senderType === "AGENT";
                 return (
                   <div
                     key={msg.id}
@@ -390,44 +400,53 @@ export default function DemoSimulatorPage() {
                   >
                     <div
                       className={cn(
-                        "max-w-[80%] rounded-xl px-3.5 py-2 text-sm shadow-xs",
+                        "max-w-[82%] rounded-[16px] border-2 border-[#2B1233] px-4 py-2.5 text-sm",
                         isCustomer
-                          ? "bg-[#d9fdd3] text-slate-900 rounded-tr-none"
-                          : "bg-white text-slate-900 rounded-tl-none"
+                          ? "bg-[#FF7A2F] text-[#2B1233]"
+                          : isAgent
+                            ? "bg-[#2B1233] text-[#FBEFE6]"
+                            : "bg-[#B9A5F0] text-[#2B1233]"
                       )}
                     >
                       {!isCustomer && (
-                        <div className="flex items-center gap-1.5 text-[10px] font-semibold text-emerald-700 mb-0.5">
-                          {msg.senderType === "AGENT" ? (
+                        <div
+                          className={cn(
+                            "flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider mb-1",
+                            isAgent ? "text-[#FF7A2F]" : "text-[#2B1233]"
+                          )}
+                        >
+                          {isAgent ? (
                             <>
-                              <User className="h-3 w-3 text-sky-600" />
-                              <span className="text-sky-700">Human Agent</span>
+                              <User className="h-3 w-3" />
+                              <span>Human Agent</span>
                             </>
                           ) : (
                             <>
                               <Bot className="h-3 w-3" />
                               <span>{data.business.botDisplayName}</span>
-                              {msg.metadata?.isMock && (
-                                <span className="text-amber-700 font-normal">(Mock)</span>
-                              )}
+                              {msg.metadata?.isMock && <span>(Mock)</span>}
                               {msg.metadata?.workflowName && (
-                                <span className="text-slate-500 font-normal">
-                                  · {msg.metadata.workflowName}
-                                </span>
+                                <span>· {msg.metadata.workflowName}</span>
                               )}
                             </>
                           )}
                         </div>
                       )}
-                      <div className="whitespace-pre-wrap leading-relaxed">{msg.content}</div>
-                      <div className="flex items-center justify-end gap-1 mt-1 text-[10px] text-slate-400">
+                      <div className="whitespace-pre-wrap leading-relaxed font-medium">
+                        {msg.content}
+                      </div>
+                      <div
+                        className={cn(
+                          "flex items-center justify-end gap-1 mt-1 text-[10px] font-bold",
+                          isAgent ? "text-[#FBEFE6]/75" : "text-[#2B1233]/70"
+                        )}
+                      >
                         <span>
                           {new Date(msg.createdAt).toLocaleTimeString([], {
                             hour: "2-digit",
                             minute: "2-digit",
                           })}
                         </span>
-                        {isCustomer && <CheckCheck className="h-3 w-3 text-sky-500" />}
                       </div>
                     </div>
                   </div>
@@ -436,7 +455,7 @@ export default function DemoSimulatorPage() {
 
               {sending && (
                 <div className="flex justify-start">
-                  <div className="rounded-xl rounded-tl-none bg-white px-4 py-2.5 text-xs text-slate-500 shadow-xs animate-pulse">
+                  <div className="rounded-[16px] border-2 border-[#2B1233] bg-[#B9A5F0] px-4 py-2.5 text-xs font-bold text-[#2B1233]">
                     {data.business.botDisplayName} is typing...
                   </div>
                 </div>
@@ -445,9 +464,8 @@ export default function DemoSimulatorPage() {
               <div ref={bottomRef} />
             </div>
 
-            {/* Notices */}
             {(pausedNotice || isTakeoverActive || error) && (
-              <div className="px-4 py-2 bg-amber-50 border-t border-amber-200 text-xs text-amber-900">
+              <div className="px-4 py-2.5 bg-[#FF7A2F] border-t-2 border-[#2B1233] text-xs font-bold text-[#2B1233]">
                 {error ||
                   pausedNotice ||
                   "Human takeover is active for this chat. Automated bot replies are paused; replies from agents in the Inbox will appear here."}
@@ -455,14 +473,14 @@ export default function DemoSimulatorPage() {
             )}
 
             {/* Quick Prompt Chips */}
-            <div className="px-3 pt-2 pb-1 bg-slate-100 border-t border-slate-200 flex gap-1.5 overflow-x-auto">
+            <div className="px-3 pt-2.5 pb-2 bg-[#B9A5F0]/50 border-t-2 border-[#2B1233] flex flex-wrap gap-1.5">
               {SAMPLE_PROMPTS.map((prompt) => (
                 <button
                   key={prompt}
                   type="button"
                   onClick={() => sendMessage(prompt)}
                   disabled={sending}
-                  className="text-[11px] whitespace-nowrap rounded-full bg-white border border-slate-300 hover:bg-slate-50 px-2.5 py-1 text-slate-700 cursor-pointer"
+                  className="text-[11px] font-bold whitespace-nowrap rounded-[6px] bg-white border-2 border-[#2B1233] hover:bg-[#FF7A2F] px-2.5 py-1 text-[#2B1233] cursor-pointer transition-colors"
                 >
                   {prompt}
                 </button>
@@ -475,19 +493,20 @@ export default function DemoSimulatorPage() {
                 e.preventDefault();
                 sendMessage(messageInput);
               }}
-              className="p-3 bg-slate-100 flex items-center gap-2"
+              className="p-3 bg-white border-t-2 border-[#2B1233] flex items-center gap-2"
             >
               <Input
                 value={messageInput}
                 onChange={(e) => setMessageInput(e.target.value)}
                 placeholder="Type a simulated customer message..."
-                className="flex-1 bg-white rounded-full px-4"
+                className="flex-1"
                 disabled={sending}
               />
               <Button
                 type="submit"
                 disabled={sending || !messageInput.trim()}
-                className="rounded-full h-9 w-9 p-0 shrink-0"
+                size="icon"
+                className="shrink-0 h-10 w-10"
                 aria-label="Send message"
               >
                 <Send className="h-4 w-4" />

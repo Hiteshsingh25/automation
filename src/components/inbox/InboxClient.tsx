@@ -226,8 +226,8 @@ export function InboxClient({ initialConversationId }: { initialConversationId?:
     <div className="space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Conversation Inbox</h1>
-          <p className="text-sm text-slate-500">
+          <h1 className="wf-page-title text-3xl text-[#2B1233]">Conversation Inbox</h1>
+          <p className="text-sm font-medium text-[#2B1233]/80">
             Monitor bot replies, take over chats manually, add internal notes, and resume automation.
           </p>
         </div>
@@ -241,27 +241,27 @@ export function InboxClient({ initialConversationId }: { initialConversationId?:
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 min-h-[620px]">
         {/* Left List */}
-        <div className="lg:col-span-4 rounded-xl border border-slate-200 bg-white flex flex-col overflow-hidden">
-          <div className="p-3 border-b border-slate-200 space-y-2.5">
+        <div className="lg:col-span-4 border-2 border-[#2B1233] bg-white flex flex-col overflow-hidden">
+          <div className="p-3 border-b-2 border-[#2B1233] bg-[#FBEFE6] space-y-2.5">
             <div className="relative">
-              <Search className="h-4 w-4 text-slate-400 absolute left-3 top-2.5" />
+              <Search className="h-4 w-4 text-[#2B1233]/60 absolute left-3 top-2.5" />
               <Input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search name or demo phone..."
-                className="pl-9 h-8 text-xs"
+                className="pl-9 h-9 text-xs"
               />
             </div>
-            <div className="flex flex-wrap gap-1">
+            <div className="flex flex-wrap gap-1.5">
               {FILTERS.map((f) => (
                 <button
                   key={f.id}
                   onClick={() => setFilter(f.id)}
                   className={cn(
-                    "text-[11px] rounded-full px-2.5 py-1 font-medium cursor-pointer transition-colors",
+                    "text-[11px] rounded-[6px] border-2 border-[#2B1233] px-2.5 py-0.5 font-bold cursor-pointer transition-colors",
                     filter === f.id
-                      ? "bg-emerald-600 text-white"
-                      : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                      ? "bg-[#FF7A2F] text-[#2B1233]"
+                      : "bg-white text-[#2B1233] hover:bg-[#B9A5F0]"
                   )}
                 >
                   {f.label}
@@ -270,11 +270,11 @@ export function InboxClient({ initialConversationId }: { initialConversationId?:
             </div>
           </div>
 
-          <div className="flex-1 divide-y divide-slate-100 overflow-y-auto">
+          <div className="flex-1 divide-y-2 divide-[#2B1233]/15 overflow-y-auto">
             {conversations.length === 0 ? (
-              <div className="p-6 text-center text-sm text-slate-500">
+              <div className="p-6 text-center text-sm font-medium text-[#2B1233]/80">
                 No conversations match this filter.{" "}
-                <Link href={`/demo/${businessSlug}`} target="_blank" className="text-emerald-700 underline">
+                <Link href={`/demo/${businessSlug}`} target="_blank" className="font-bold underline">
                   Open Simulator
                 </Link>
               </div>
@@ -287,20 +287,20 @@ export function InboxClient({ initialConversationId }: { initialConversationId?:
                     router.replace(`/app/${businessSlug}/inbox/${c.id}`, { scroll: false });
                   }}
                   className={cn(
-                    "w-full text-left p-3.5 hover:bg-slate-50 transition-colors cursor-pointer",
-                    selectedId === c.id && "bg-emerald-50/70 border-l-4 border-l-emerald-600"
+                    "w-full text-left p-3.5 hover:bg-[#FBEFE6] transition-colors cursor-pointer",
+                    selectedId === c.id && "bg-[#FF7A2F]/20 border-l-4 border-l-[#2B1233]"
                   )}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-semibold text-sm text-slate-900 truncate">
+                    <span className="font-bold text-sm text-[#2B1233] truncate">
                       {c.contact.name}
                     </span>
-                    <span className="text-[11px] text-slate-400 shrink-0">
+                    <span className="text-[11px] font-bold text-[#2B1233]/70 shrink-0">
                       {formatRelativeTime(c.lastMessageAt)}
                     </span>
                   </div>
-                  <div className="text-[11px] text-slate-500">{c.contact.phone}</div>
-                  <p className="text-xs text-slate-600 mt-1 truncate">
+                  <div className="text-[11px] font-mono text-[#2B1233]/75">{c.contact.phone}</div>
+                  <p className="text-xs text-[#2B1233]/85 mt-1 truncate">
                     {c.lastMessagePreview || "No messages"}
                   </p>
                   <div className="flex items-center gap-1.5 mt-2 flex-wrap">
@@ -324,19 +324,19 @@ export function InboxClient({ initialConversationId }: { initialConversationId?:
         </div>
 
         {/* Detail Thread */}
-        <div className="lg:col-span-8 rounded-xl border border-slate-200 bg-white flex flex-col overflow-hidden">
+        <div className="lg:col-span-8 border-2 border-[#2B1233] bg-white flex flex-col overflow-hidden">
           {!detail ? (
-            <div className="flex-1 flex items-center justify-center text-sm text-slate-500 p-8">
+            <div className="flex-1 flex items-center justify-center text-sm font-bold text-[#2B1233]/75 p-8">
               Select a conversation from the left to view messages and take actions.
             </div>
           ) : (
             <>
               {/* Thread Header */}
-              <div className="p-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50/70">
+              <div className="p-4 border-b-2 border-[#2B1233] flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#B9A5F0]">
                 <div>
                   <div className="flex items-center gap-2 flex-wrap">
-                    <h2 className="font-semibold text-slate-900">{detail.contact.name}</h2>
-                    <span className="text-xs text-slate-500">{detail.contact.phone}</span>
+                    <h2 className="font-bold text-[#2B1233]">{detail.contact.name}</h2>
+                    <span className="text-xs font-mono text-[#2B1233]">{detail.contact.phone}</span>
                     <Badge variant={detail.channel === "WHATSAPP_CLOUD" ? "info" : "default"}>
                       {detail.channel === "WHATSAPP_CLOUD" ? "WhatsApp Cloud" : "Simulator"}
                     </Badge>
@@ -346,7 +346,7 @@ export function InboxClient({ initialConversationId }: { initialConversationId?:
                     <Badge variant="default">{detail.status}</Badge>
                   </div>
                   {(detail.leads.length > 0 || detail.supportTickets.length > 0) && (
-                    <div className="text-xs text-slate-500 mt-1">
+                    <div className="text-xs font-bold text-[#2B1233] mt-1">
                       {detail.leads.length} lead(s) · {detail.supportTickets.length} support ticket(s)
                     </div>
                   )}
@@ -382,7 +382,7 @@ export function InboxClient({ initialConversationId }: { initialConversationId?:
                       variant="outline"
                       onClick={() => handleTakeoverOrResume("takeover")}
                     >
-                      <PauseCircle className="h-3.5 w-3.5 text-amber-600" />
+                      <PauseCircle className="h-3.5 w-3.5 text-[#2B1233]" />
                       Take Over (Pause Bot)
                     </Button>
                   )}
@@ -390,7 +390,7 @@ export function InboxClient({ initialConversationId }: { initialConversationId?:
                   {detail.status === "CLOSED" ? (
                     <Button
                       size="sm"
-                      variant="secondary"
+                      variant="outline"
                       onClick={() => handleToggleClose("OPEN")}
                     >
                       Reopen
@@ -398,7 +398,7 @@ export function InboxClient({ initialConversationId }: { initialConversationId?:
                   ) : (
                     <Button
                       size="sm"
-                      variant="secondary"
+                      variant="outline"
                       onClick={() => handleToggleClose("CLOSED")}
                     >
                       <CheckCircle2 className="h-3.5 w-3.5" />
@@ -409,17 +409,17 @@ export function InboxClient({ initialConversationId }: { initialConversationId?:
               </div>
 
               {/* Messages */}
-              <div className="flex-1 p-4 space-y-3 overflow-y-auto bg-slate-50/40 max-h-[440px]">
+              <div className="flex-1 p-4 space-y-3 overflow-y-auto bg-[#FBEFE6] max-h-[440px]">
                 {detail.messages.map((m) => {
                   if (m.isInternalNote || m.senderType === "SYSTEM_NOTE") {
                     return (
                       <div
                         key={m.id}
-                        className="mx-auto max-w-lg rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900 flex items-start gap-2"
+                        className="mx-auto max-w-lg border-2 border-[#2B1233] bg-[#B9A5F0] px-3.5 py-2 text-xs font-bold text-[#2B1233] flex items-start gap-2"
                       >
                         <StickyNote className="h-3.5 w-3.5 mt-0.5 shrink-0" />
                         <div>
-                          <span className="font-semibold">Internal Note</span>
+                          <span className="uppercase">Internal Note</span>
                           {m.senderUser ? ` (${m.senderUser.name})` : ""}: {m.content}
                         </div>
                       </div>
@@ -434,19 +434,19 @@ export function InboxClient({ initialConversationId }: { initialConversationId?:
                     >
                       <div
                         className={cn(
-                          "max-w-[78%] rounded-xl px-3.5 py-2.5 text-sm shadow-xs",
+                          "max-w-[78%] rounded-[16px] border-2 border-[#2B1233] px-4 py-2.5 text-sm",
                           isCustomer
-                            ? "bg-white border border-slate-200 text-slate-900"
+                            ? "bg-white text-[#2B1233]"
                             : m.senderType === "AGENT"
-                              ? "bg-sky-600 text-white"
-                              : "bg-emerald-600 text-white"
+                              ? "bg-[#2B1233] text-[#FBEFE6]"
+                              : "bg-[#FF7A2F] text-[#2B1233]"
                         )}
                       >
-                        <div className="flex items-center gap-1.5 text-[10px] opacity-80 mb-1">
+                        <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider mb-1">
                           {isCustomer ? (
                             <span>Customer</span>
                           ) : m.senderType === "AGENT" ? (
-                            <span className="inline-flex items-center gap-1">
+                            <span className="inline-flex items-center gap-1 text-[#FF7A2F]">
                               <UserCheck className="h-3 w-3" />
                               {m.senderUser?.name || "Agent"}
                             </span>
@@ -461,9 +461,9 @@ export function InboxClient({ initialConversationId }: { initialConversationId?:
                             <span>· {m.status}</span>
                           )}
                         </div>
-                        <div className="whitespace-pre-wrap">{m.content}</div>
+                        <div className="whitespace-pre-wrap font-medium">{m.content}</div>
                         {m.status === "FAILED" && m.errorDetails && (
-                          <div className="mt-1.5 text-[11px] bg-rose-900/30 rounded px-2 py-1">
+                          <div className="mt-1.5 text-[11px] bg-[#2B1233] text-[#FF7A2F] px-2 py-1 border border-[#FF7A2F]">
                             Delivery failed: {m.errorDetails}
                           </div>
                         )}
@@ -474,19 +474,19 @@ export function InboxClient({ initialConversationId }: { initialConversationId?:
               </div>
 
               {/* Manual Reply Box */}
-              <form onSubmit={handleSendReply} className="p-3 border-t border-slate-200 bg-white space-y-2">
-                <div className="flex items-center justify-between">
-                  <label className="inline-flex items-center gap-2 text-xs text-slate-600 cursor-pointer">
+              <form onSubmit={handleSendReply} className="p-3 border-t-2 border-[#2B1233] bg-white space-y-2">
+                <div className="flex items-center justify-between flex-wrap gap-2">
+                  <label className="inline-flex items-center gap-2 text-xs font-bold text-[#2B1233] cursor-pointer">
                     <input
                       type="checkbox"
                       checked={isInternalNote}
                       onChange={(e) => setIsInternalNote(e.target.checked)}
-                      className="accent-amber-600"
+                      className="accent-[#2B1233]"
                     />
                     Send as internal team note (hidden from customer)
                   </label>
                   {!detail.automationPaused && !isInternalNote && (
-                    <span className="text-[11px] text-amber-700">
+                    <span className="text-[11px] font-bold text-[#2B1233] bg-[#FF7A2F]/40 px-2 py-0.5 border border-[#2B1233]">
                       Tip: Click &quot;Take Over&quot; to pause automatic bot replies.
                     </span>
                   )}

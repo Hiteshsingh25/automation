@@ -39,7 +39,6 @@ export default function KnowledgeBasePage() {
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
 
-  // Form state (create or edit)
   const [editingId, setEditingId] = useState<string | null>(null);
   const [title, setTitle] = useState("");
   const [category, setCategory] = useState("FAQ");
@@ -167,8 +166,8 @@ export default function KnowledgeBasePage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">Knowledge Base</h1>
-        <p className="text-sm text-slate-500">
+        <h1 className="wf-page-title text-3xl sm:text-4xl text-[#2B1233]">Knowledge Base</h1>
+        <p className="text-sm font-medium text-[#2B1233]/80">
           Add approved FAQs, products, services, pricing, and policies. Only active entries
           for this business are retrieved by the bot.
         </p>
@@ -261,7 +260,7 @@ export default function KnowledgeBasePage() {
           <Card>
             <CardContent className="pt-4 pb-4 flex flex-col sm:flex-row gap-3">
               <div className="relative flex-1">
-                <Search className="h-4 w-4 text-slate-400 absolute left-3 top-2.5" />
+                <Search className="h-4 w-4 text-[#2B1233]/60 absolute left-3 top-3" />
                 <Input
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
@@ -288,12 +287,12 @@ export default function KnowledgeBasePage() {
           {loading ? (
             <div className="space-y-3">
               {[1, 2, 3].map((i) => (
-                <div key={i} className="h-28 rounded-xl bg-slate-200 animate-pulse" />
+                <div key={i} className="h-28 border-2 border-[#2B1233] bg-white animate-pulse" />
               ))}
             </div>
           ) : items.length === 0 ? (
             <Card>
-              <CardContent className="py-10 text-center text-sm text-slate-500">
+              <CardContent className="py-10 text-center text-sm font-bold">
                 No knowledge entries match your filter. Add an entry on the left.
               </CardContent>
             </Card>
@@ -305,13 +304,13 @@ export default function KnowledgeBasePage() {
                     <div className="flex items-start justify-between gap-3">
                       <div>
                         <div className="flex items-center gap-2 flex-wrap">
-                          <h3 className="font-semibold text-sm text-slate-900">{item.title}</h3>
+                          <h3 className="font-bold text-sm text-[#2B1233]">{item.title}</h3>
                           <Badge variant="info">{item.category}</Badge>
                           <Badge variant={item.status === "ACTIVE" ? "success" : "default"}>
                             {item.status}
                           </Badge>
                         </div>
-                        <p className="text-xs text-slate-400 mt-0.5">
+                        <p className="text-xs font-bold text-[#2B1233]/65 mt-0.5">
                           Updated {formatRelativeTime(item.updatedAt)}
                         </p>
                       </div>
@@ -328,23 +327,24 @@ export default function KnowledgeBasePage() {
                         </Button>
                         <Button
                           size="sm"
-                          variant="ghost"
+                          variant="destructive"
                           onClick={() => handleDelete(item.id)}
-                          className="text-rose-600 hover:text-rose-700"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </Button>
                       </div>
                     </div>
 
-                    <p className="text-sm text-slate-700 whitespace-pre-wrap">{item.content}</p>
+                    <p className="text-sm font-medium text-[#2B1233] whitespace-pre-wrap">
+                      {item.content}
+                    </p>
 
                     {item.keywords.length > 0 && (
                       <div className="flex flex-wrap gap-1 pt-1">
                         {item.keywords.map((kw) => (
                           <span
                             key={kw}
-                            className="text-[11px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded"
+                            className="text-[11px] font-bold bg-[#FBEFE6] border border-[#2B1233] text-[#2B1233] px-2 py-0.5"
                           >
                             {kw}
                           </span>

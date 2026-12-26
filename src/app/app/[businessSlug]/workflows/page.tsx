@@ -232,18 +232,20 @@ export default function WorkflowsPage() {
     }
   }
 
-  if (loading) return <div className="h-64 bg-slate-200 rounded-xl animate-pulse" />;
+  if (loading) return <div className="h-64 border-2 border-[#2B1233] bg-white animate-pulse" />;
 
   return (
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Workflows & Actions</h1>
-          <p className="text-sm text-slate-500">
+          <h1 className="wf-page-title text-3xl sm:text-4xl text-[#2B1233]">
+            Workflows & Actions
+          </h1>
+          <p className="text-sm font-medium text-[#2B1233]/80">
             Structured flows for lead capture, appointment requests, support tickets, and human handoff.
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 flex-wrap">
           <Select
             value={selectedTemplate}
             onChange={(e) => setSelectedTemplate(e.target.value)}
@@ -266,7 +268,7 @@ export default function WorkflowsPage() {
       {error && <Alert variant="error">{error}</Alert>}
 
       {editing && (
-        <Card className="border-emerald-300">
+        <Card className="bg-[#B9A5F0]/25">
           <CardHeader>
             <CardTitle>Edit Workflow: {editing.name}</CardTitle>
             <CardDescription>
@@ -329,11 +331,13 @@ export default function WorkflowsPage() {
                 {editing.steps.map((step, idx) => (
                   <div
                     key={step.id}
-                    className="rounded-lg border border-slate-200 bg-slate-50 p-3 space-y-2"
+                    className="border-2 border-[#2B1233] bg-[#FBEFE6] p-3 space-y-2"
                   >
                     <div className="flex items-center justify-between gap-2 flex-wrap">
                       <div className="flex items-center gap-2 flex-1 min-w-[240px]">
-                        <span className="text-xs font-mono text-slate-500">#{idx + 1}</span>
+                        <span className="text-xs font-mono font-bold text-[#2B1233]">
+                          #{idx + 1}
+                        </span>
                         <Select
                           value={step.type}
                           onChange={(e) =>
@@ -375,9 +379,8 @@ export default function WorkflowsPage() {
                         <Button
                           type="button"
                           size="sm"
-                          variant="ghost"
+                          variant="destructive"
                           onClick={() => removeStep(idx)}
-                          className="text-rose-600"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </Button>
@@ -430,7 +433,7 @@ export default function WorkflowsPage() {
         <div className="lg:col-span-2 space-y-3">
           {workflows.length === 0 ? (
             <Card>
-              <CardContent className="py-10 text-center text-sm text-slate-500">
+              <CardContent className="py-10 text-center text-sm font-bold">
                 No workflows configured yet. Use &quot;Add from Template&quot; above.
               </CardContent>
             </Card>
@@ -441,7 +444,7 @@ export default function WorkflowsPage() {
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
                       <div className="flex items-center gap-2 flex-wrap">
-                        <h3 className="font-semibold text-sm text-slate-900">{wf.name}</h3>
+                        <h3 className="font-bold text-sm text-[#2B1233]">{wf.name}</h3>
                         <Badge
                           variant={
                             wf.status === "PUBLISHED"
@@ -455,7 +458,9 @@ export default function WorkflowsPage() {
                         </Badge>
                         <Badge variant="info">{wf.templateType}</Badge>
                       </div>
-                      <p className="text-xs text-slate-500 mt-0.5">{wf.description}</p>
+                      <p className="text-xs font-medium text-[#2B1233]/80 mt-0.5">
+                        {wf.description}
+                      </p>
                     </div>
 
                     <div className="flex items-center gap-1.5 shrink-0">
@@ -475,16 +480,15 @@ export default function WorkflowsPage() {
                       </Button>
                       <Button
                         size="sm"
-                        variant="ghost"
+                        variant="destructive"
                         onClick={() => deleteWorkflow(wf.id)}
-                        className="text-rose-600"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </Button>
                     </div>
                   </div>
 
-                  <div className="text-xs text-slate-500 flex items-center gap-3 flex-wrap">
+                  <div className="text-xs font-bold text-[#2B1233]/75 flex items-center gap-3 flex-wrap">
                     <span>{Array.isArray(wf.steps) ? wf.steps.length : 0} steps</span>
                     <span>· {wf._count.runs} total runs</span>
                     <span>· v{wf.version}</span>
@@ -505,15 +509,15 @@ export default function WorkflowsPage() {
           </CardHeader>
           <CardContent className="space-y-3">
             {runs.length === 0 ? (
-              <p className="text-sm text-slate-500">No workflow executions yet.</p>
+              <p className="text-sm font-medium">No workflow executions yet.</p>
             ) : (
               runs.map((run) => (
                 <div
                   key={run.id}
-                  className="text-xs border-b border-slate-100 pb-2.5 last:border-0 space-y-1"
+                  className="text-xs border-b-2 border-[#2B1233]/15 pb-2.5 last:border-0 space-y-1"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-medium text-slate-900">{run.workflow.name}</span>
+                    <span className="font-bold text-[#2B1233]">{run.workflow.name}</span>
                     <Badge
                       variant={
                         run.status === "COMPLETED"
@@ -526,11 +530,13 @@ export default function WorkflowsPage() {
                       {run.status}
                     </Badge>
                   </div>
-                  <div className="text-slate-500">
+                  <div className="font-medium text-[#2B1233]/75">
                     {run.conversation.contact.name} · {formatRelativeTime(run.startedAt)}
                   </div>
                   {run.errorMessage && (
-                    <div className="text-rose-600">{run.errorMessage}</div>
+                    <div className="font-bold text-[#2B1233] bg-[#FF7A2F] px-2 py-0.5 border border-[#2B1233]">
+                      {run.errorMessage}
+                    </div>
                   )}
                 </div>
               ))

@@ -61,15 +61,19 @@ export default function NewBusinessPage() {
     <div className="max-w-2xl space-y-6">
       <Link
         href="/super-admin/businesses"
-        className="inline-flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900"
+        className="inline-flex items-center gap-1.5 text-sm font-bold text-[#2B1233] hover:underline"
       >
         <ArrowLeft className="h-4 w-4" />
         Back to Businesses
       </Link>
 
+      <h1 className="wf-page-title text-3xl sm:text-4xl text-[#2B1233]">
+        Create Business Workspace
+      </h1>
+
       <Card>
         <CardHeader>
-          <CardTitle>Create Business Workspace</CardTitle>
+          <CardTitle>Workspace & Owner Provisioning</CardTitle>
           <CardDescription>
             Provision an isolated tenant workspace, owner login, bot config, and starter workflows.
           </CardDescription>
@@ -144,8 +148,8 @@ export default function NewBusinessPage() {
               />
             </div>
 
-            <div className="pt-3 border-t border-slate-100 space-y-4">
-              <h3 className="text-sm font-semibold text-slate-900">
+            <div className="pt-4 border-t-2 border-[#2B1233]/20 space-y-4">
+              <h3 className="text-sm font-bold uppercase text-[#2B1233]">
                 Primary Business Owner Access
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -181,7 +185,7 @@ export default function NewBusinessPage() {
                   value={ownerPassword}
                   onChange={(e) => setOwnerPassword(e.target.value)}
                 />
-                <p className="text-xs text-slate-500 mt-1">
+                <p className="text-xs font-medium text-[#2B1233]/75 mt-1">
                   If the email already exists, that user will be added as Owner of this workspace.
                 </p>
               </div>

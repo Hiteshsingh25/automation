@@ -107,15 +107,16 @@ export default function BusinessSetupPage() {
     }
   }
 
-  if (loading) return <div className="h-64 bg-slate-200 rounded-xl animate-pulse" />;
+  if (loading) return <div className="h-64 border-2 border-[#2B1233] bg-white animate-pulse" />;
 
   return (
     <div className="max-w-3xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">Business Profile & Setup</h1>
-        <p className="text-sm text-slate-500">
-          Your bot uses this approved business context when answering customers. No WhatsApp
-          API credentials are needed in Phase 1.
+        <h1 className="wf-page-title text-3xl sm:text-4xl text-[#2B1233]">
+          Business Profile & Setup
+        </h1>
+        <p className="text-sm font-medium text-[#2B1233]/80">
+          Your bot uses this approved business context when answering customers.
         </p>
       </div>
 

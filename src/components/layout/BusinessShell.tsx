@@ -21,7 +21,6 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 
 export function BusinessShell({
   businessName,
@@ -64,16 +63,18 @@ export function BusinessShell({
   }
 
   return (
-    <div className="min-h-screen flex flex-col lg:flex-row bg-slate-50">
+    <div className="min-h-screen flex flex-col lg:flex-row bg-[#FBEFE6] text-[#2B1233]">
       {/* Mobile Header */}
-      <div className="lg:hidden flex items-center justify-between bg-white border-b border-slate-200 px-4 py-3">
+      <div className="lg:hidden flex items-center justify-between bg-[#2B1233] text-[#FBEFE6] border-b-2 border-[#2B1233] px-4 py-3">
         <div className="min-w-0">
-          <div className="font-semibold text-sm text-slate-900 truncate">{businessName}</div>
-          <div className="text-[11px] text-emerald-700 font-medium">Demo / Simulator</div>
+          <div className="font-bold text-sm truncate">{businessName}</div>
+          <div className="text-[11px] font-bold uppercase text-[#FF7A2F]">
+            Demo / Simulator
+          </div>
         </div>
         <button
           onClick={() => setMobileOpen((v) => !v)}
-          className="p-1.5 rounded-md hover:bg-slate-100"
+          className="p-1.5 rounded-[6px] border-2 border-[#FBEFE6] text-[#FBEFE6]"
           aria-label="Toggle navigation"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -83,17 +84,17 @@ export function BusinessShell({
       {/* Sidebar */}
       <aside
         className={cn(
-          "lg:w-64 lg:flex lg:flex-col bg-white border-r border-slate-200 shrink-0",
+          "lg:w-64 lg:flex lg:flex-col bg-[#2B1233] text-[#FBEFE6] border-b-2 lg:border-b-0 lg:border-r-2 border-[#2B1233] shrink-0",
           mobileOpen ? "flex flex-col" : "hidden"
         )}
       >
-        <div className="hidden lg:block px-5 py-4 border-b border-slate-200">
-          <div className="flex items-center justify-between gap-2">
-            <span className="font-semibold text-sm text-slate-900 truncate">{businessName}</span>
-          </div>
-          <div className="mt-1.5 flex items-center gap-1.5 flex-wrap">
+        <div className="hidden lg:block px-5 py-4 border-b-2 border-[#FBEFE6]/20">
+          <div className="font-bold text-base text-[#FBEFE6] truncate">{businessName}</div>
+          <div className="mt-2 flex items-center gap-1.5 flex-wrap">
             <Badge variant="warning">Demo / Simulator</Badge>
-            <Badge variant="default">{effectiveRole === "SUPER_ADMIN_SUPPORT" ? "Support Mode" : effectiveRole}</Badge>
+            <Badge variant="success">
+              {effectiveRole === "SUPER_ADMIN_SUPPORT" ? "Support" : effectiveRole}
+            </Badge>
           </div>
         </div>
 
@@ -101,14 +102,14 @@ export function BusinessShell({
           <Link
             href={`/demo/${businessSlug}`}
             target="_blank"
-            className="flex items-center justify-center gap-2 w-full rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium px-3 py-2 transition-colors"
+            className="flex items-center justify-center gap-2 w-full rounded-[6px] border-2 border-[#2B1233] bg-[#FF7A2F] text-[#2B1233] shadow-[3px_3px_0_#FBEFE6] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0_#FBEFE6] text-xs font-bold px-3 py-2 transition-all"
           >
             <Smartphone className="h-3.5 w-3.5" />
-            Open WhatsApp Simulator
+            Open Chat Simulator
           </Link>
         </div>
 
-        <nav className="flex-1 px-3 py-3 space-y-0.5">
+        <nav className="flex-1 px-3 py-3 space-y-1">
           {navItems.map((item) => {
             const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
             const Icon = item.icon;
@@ -118,10 +119,10 @@ export function BusinessShell({
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
                 className={cn(
-                  "flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                  "flex items-center gap-2.5 rounded-[6px] border-2 px-3 py-2 text-sm font-bold transition-colors",
                   active
-                    ? "bg-emerald-50 text-emerald-800 border border-emerald-200/80"
-                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                    ? "bg-[#B9A5F0] border-[#2B1233] text-[#2B1233]"
+                    : "border-transparent text-[#FBEFE6] hover:border-[#FBEFE6]/40 hover:bg-[#FBEFE6]/10"
                 )}
               >
                 <Icon className="h-4 w-4 shrink-0" />
@@ -131,45 +132,44 @@ export function BusinessShell({
           })}
         </nav>
 
-        <div className="p-4 border-t border-slate-200 space-y-2.5">
+        <div className="p-4 border-t-2 border-[#FBEFE6]/20 space-y-2.5">
           {isSupportMode && (
             <Link
               href="/super-admin/businesses"
-              className="flex items-center gap-1.5 text-xs font-medium text-sky-700 hover:underline"
+              className="flex items-center gap-1.5 text-xs font-bold text-[#FF7A2F] hover:underline"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Back to Super Admin
             </Link>
           )}
           <div className="text-xs">
-            <div className="font-medium text-slate-900 truncate">{userName}</div>
-            <div className="text-slate-500 truncate">{userEmail}</div>
+            <div className="font-bold text-[#FBEFE6] truncate">{userName}</div>
+            <div className="text-[#B9A5F0] truncate">{userEmail}</div>
           </div>
-          <Button
-            variant="ghost"
-            size="sm"
+          <button
+            type="button"
             onClick={handleLogout}
-            className="w-full justify-start text-slate-600"
+            className="w-full inline-flex items-center justify-start gap-2 rounded-[6px] border-2 border-[#FBEFE6]/50 px-3 py-2 text-xs font-bold text-[#FBEFE6] hover:bg-[#FBEFE6] hover:text-[#2B1233] transition-colors cursor-pointer"
           >
             <LogOut className="h-4 w-4" />
             Sign out
-          </Button>
+          </button>
         </div>
       </aside>
 
       {/* Main Content */}
-      <main className="flex-1 min-w-0">
+      <main className="flex-1 min-w-0 bg-[#FBEFE6]">
         {isSupportMode && (
-          <div className="bg-sky-50 border-b border-sky-200 px-4 py-2 text-xs text-sky-900 flex items-center justify-between">
+          <div className="bg-[#B9A5F0] border-b-2 border-[#2B1233] px-4 py-2 text-xs font-bold text-[#2B1233] flex items-center justify-between gap-2">
             <span>
-              <strong>Support Mode:</strong> Viewing workspace for <strong>{businessName}</strong> as Super Admin (audited).
+              Support Mode: Viewing workspace for {businessName} as Super Admin (audited).
             </span>
-            <Link href="/super-admin/businesses" className="font-medium underline">
+            <Link href="/super-admin/businesses" className="underline">
               Exit Support Mode
             </Link>
           </div>
         )}
-        <div className="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8">{children}</div>
+        <div className="max-w-7xl mx-auto p-5 sm:p-6 lg:p-8">{children}</div>
       </main>
     </div>
   );

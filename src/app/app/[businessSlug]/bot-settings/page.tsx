@@ -31,7 +31,6 @@ export default function BotSettingsPage() {
   const [notice, setNotice] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  // Quick bot test state
   const [testInput, setTestInput] = useState("");
   const [testing, setTesting] = useState(false);
   const [testResult, setTestResult] = useState<{
@@ -133,14 +132,14 @@ export default function BotSettingsPage() {
     }
   }
 
-  if (loading) return <div className="h-64 bg-slate-200 rounded-xl animate-pulse" />;
+  if (loading) return <div className="h-64 border-2 border-[#2B1233] bg-white animate-pulse" />;
 
   return (
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Bot Settings</h1>
-          <p className="text-sm text-slate-500">
+          <h1 className="wf-page-title text-3xl sm:text-4xl text-[#2B1233]">Bot Settings</h1>
+          <p className="text-sm font-medium text-[#2B1233]/80">
             Configure assistant tone, instructions, fallback, and publishing status.
           </p>
         </div>
@@ -271,7 +270,7 @@ export default function BotSettingsPage() {
                 />
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-100">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t-2 border-[#2B1233]/20">
                 <div>
                   <Label>Publish Status</Label>
                   <Select
@@ -289,9 +288,9 @@ export default function BotSettingsPage() {
                     type="checkbox"
                     checked={automationEnabled}
                     onChange={(e) => setAutomationEnabled(e.target.checked)}
-                    className="h-4 w-4 accent-emerald-600"
+                    className="h-4 w-4 accent-[#2B1233]"
                   />
-                  <label htmlFor="automationEnabled" className="text-sm font-medium text-slate-700">
+                  <label htmlFor="automationEnabled" className="text-sm font-bold text-[#2B1233]">
                     Enable automated bot replies
                   </label>
                 </div>
@@ -327,18 +326,20 @@ export default function BotSettingsPage() {
             </form>
 
             {testResult && (
-              <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 space-y-2 text-xs">
+              <div className="border-2 border-[#2B1233] bg-[#FBEFE6] p-3 space-y-2 text-xs">
                 <div className="flex items-center justify-between">
                   <Badge variant={testResult.isMock ? "warning" : "success"}>
                     {testResult.provider}
                   </Badge>
-                  <span className="text-slate-500">
+                  <span className="font-bold text-[#2B1233]">
                     Matched {testResult.matchedKnowledge.length} record(s)
                   </span>
                 </div>
-                <p className="text-sm text-slate-900 whitespace-pre-wrap">{testResult.reply}</p>
+                <p className="text-sm font-medium text-[#2B1233] whitespace-pre-wrap">
+                  {testResult.reply}
+                </p>
                 {testResult.matchedKnowledge.length > 0 && (
-                  <div className="pt-1 border-t border-slate-200 text-slate-500">
+                  <div className="pt-1 border-t-2 border-[#2B1233]/20 font-bold">
                     Sources: {testResult.matchedKnowledge.map((k) => k.title).join(", ")}
                   </div>
                 )}

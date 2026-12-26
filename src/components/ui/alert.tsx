@@ -11,14 +11,14 @@ export function Alert({
   children: React.ReactNode;
 }) {
   const styles = {
-    info: "bg-sky-50 border-sky-200 text-sky-900",
-    success: "bg-emerald-50 border-emerald-200 text-emerald-900",
-    warning: "bg-amber-50 border-amber-200 text-amber-900",
-    error: "bg-rose-50 border-rose-200 text-rose-900",
+    info: "bg-[#B9A5F0] border-[#2B1233] text-[#2B1233]",
+    success: "bg-[#FBEFE6] border-[#2B1233] text-[#2B1233]",
+    warning: "bg-[#FF7A2F] border-[#2B1233] text-[#2B1233]",
+    error: "bg-[#2B1233] border-[#2B1233] text-[#FF7A2F]",
   }[variant];
 
   return (
-    <div className={cn("rounded-lg border px-4 py-3 text-sm", styles, className)}>
+    <div className={cn("rounded-none border-2 px-4 py-3 text-sm font-medium", styles, className)}>
       {children}
     </div>
   );

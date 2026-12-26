@@ -95,14 +95,16 @@ export default function SuperAdminBusinessesPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Business Workspaces</h1>
-          <p className="text-sm text-slate-500">
+          <h1 className="wf-page-title text-3xl sm:text-4xl text-[#2B1233]">
+            Business Workspaces
+          </h1>
+          <p className="text-sm font-medium text-[#2B1233]/80">
             Create, suspend, inspect, and open tenant workspaces.
           </p>
         </div>
         <Link
           href="/super-admin/businesses/new"
-          className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium px-4 py-2"
+          className="wf-btn-primary-on-light px-4 py-2 text-sm"
         >
           <Plus className="h-4 w-4" />
           Create Business
@@ -113,7 +115,7 @@ export default function SuperAdminBusinessesPage() {
         <CardContent className="pt-5">
           <div className="flex flex-col sm:flex-row gap-3">
             <div className="relative flex-1">
-              <Search className="h-4 w-4 text-slate-400 absolute left-3 top-2.5" />
+              <Search className="h-4 w-4 text-[#2B1233]/60 absolute left-3 top-3" />
               <Input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
@@ -141,12 +143,12 @@ export default function SuperAdminBusinessesPage() {
       {loading ? (
         <div className="space-y-3">
           {[1, 2, 3].map((i) => (
-            <div key={i} className="h-24 rounded-xl bg-slate-200 animate-pulse" />
+            <div key={i} className="h-24 border-2 border-[#2B1233] bg-white animate-pulse" />
           ))}
         </div>
       ) : businesses.length === 0 ? (
         <Card>
-          <CardContent className="py-10 text-center text-sm text-slate-500">
+          <CardContent className="py-10 text-center text-sm font-bold">
             No matching businesses found.
           </CardContent>
         </Card>
@@ -155,11 +157,11 @@ export default function SuperAdminBusinessesPage() {
           {businesses.map((biz) => (
             <Card key={biz.id}>
               <CardContent className="pt-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                <div className="space-y-1">
+                <div className="space-y-1.5">
                   <div className="flex items-center gap-2 flex-wrap">
                     <Link
                       href={`/super-admin/businesses/${biz.id}`}
-                      className="font-semibold text-slate-900 hover:text-emerald-700"
+                      className="font-bold text-base text-[#2B1233] hover:underline"
                     >
                       {biz.name}
                     </Link>
@@ -180,12 +182,12 @@ export default function SuperAdminBusinessesPage() {
                     </Badge>
                     <Badge variant="warning">Demo / Simulator</Badge>
                   </div>
-                  <div className="text-xs text-slate-500">
-                    Slug: <code>{biz.slug}</code> · Category:{" "}
-                    {biz.profile?.category || "General"} · Owner:{" "}
+                  <div className="text-xs font-medium text-[#2B1233]/80">
+                    Slug: <code className="bg-[#FBEFE6] px-1 border border-[#2B1233]">{biz.slug}</code> ·{" "}
+                    Category: {biz.profile?.category || "General"} · Owner:{" "}
                     {biz.members[0]?.user.email || "Unassigned"}
                   </div>
-                  <div className="text-xs text-slate-500">
+                  <div className="text-xs font-bold text-[#2B1233]/80">
                     {biz._count.conversations} chats · {biz._count.messages} messages ·{" "}
                     {biz._count.knowledgeItems} knowledge · {biz._count.workflows} workflows ·{" "}
                     {biz._count.leads} leads
@@ -195,7 +197,7 @@ export default function SuperAdminBusinessesPage() {
                 <div className="flex flex-wrap items-center gap-2">
                   <Link
                     href={`/super-admin/businesses/${biz.id}`}
-                    className="rounded-lg border border-slate-300 bg-white hover:bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700"
+                    className="rounded-[6px] border-2 border-[#2B1233] bg-[#FBEFE6] hover:bg-white px-3 py-1.5 text-xs font-bold text-[#2B1233]"
                   >
                     Manage
                   </Link>
@@ -209,14 +211,14 @@ export default function SuperAdminBusinessesPage() {
                   <Link
                     href={`/demo/${biz.slug}`}
                     target="_blank"
-                    className="inline-flex items-center gap-1 rounded-lg border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 px-3 py-1.5 text-xs font-medium text-emerald-800"
+                    className="inline-flex items-center gap-1 rounded-[6px] border-2 border-[#2B1233] bg-[#B9A5F0] hover:bg-[#FF7A2F] px-3 py-1.5 text-xs font-bold text-[#2B1233]"
                   >
                     <Smartphone className="h-3.5 w-3.5" />
                     Simulator
                   </Link>
                   <Link
                     href={`/app/${biz.slug}/dashboard`}
-                    className="inline-flex items-center gap-1 rounded-lg bg-slate-900 hover:bg-slate-800 px-3 py-1.5 text-xs font-medium text-white"
+                    className="inline-flex items-center gap-1 rounded-[6px] border-2 border-[#2B1233] bg-[#2B1233] hover:bg-[#FF7A2F] hover:text-[#2B1233] px-3 py-1.5 text-xs font-bold text-[#FBEFE6]"
                   >
                     Open Workspace
                     <ExternalLink className="h-3 w-3" />

@@ -40,7 +40,9 @@ interface BusinessDetail {
 export default function SuperAdminBusinessDetailPage() {
   const params = useParams<{ businessId: string }>();
   const [biz, setBiz] = useState<BusinessDetail | null>(null);
-  const [logs, setLogs] = useState<Array<{ id: string; action: string; createdAt: string; actor: { name: string } | null }>>([]);
+  const [logs, setLogs] = useState<
+    Array<{ id: string; action: string; createdAt: string; actor: { name: string } | null }>
+  >([]);
   const [status, setStatus] = useState("ACTIVE");
   const [planTier, setPlanTier] = useState("STARTER");
   const [limit, setLimit] = useState("1000");
@@ -137,13 +139,13 @@ export default function SuperAdminBusinessDetailPage() {
   }
 
   if (error && !biz) return <Alert variant="error">{error}</Alert>;
-  if (!biz) return <div className="h-48 bg-slate-200 rounded-xl animate-pulse" />;
+  if (!biz) return <div className="h-48 border-2 border-[#2B1233] bg-white animate-pulse" />;
 
   return (
     <div className="space-y-6">
       <Link
         href="/super-admin/businesses"
-        className="inline-flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900"
+        className="inline-flex items-center gap-1.5 text-sm font-bold text-[#2B1233] hover:underline"
       >
         <ArrowLeft className="h-4 w-4" />
         Back to Businesses
@@ -152,28 +154,28 @@ export default function SuperAdminBusinessDetailPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 flex-wrap">
-            <h1 className="text-2xl font-bold text-slate-900">{biz.name}</h1>
+            <h1 className="wf-page-title text-3xl sm:text-4xl text-[#2B1233]">{biz.name}</h1>
             <Badge variant={biz.status === "ACTIVE" ? "success" : "warning"}>
               {biz.status}
             </Badge>
             <Badge variant="warning">{biz.whatsappConnection?.status || "SIMULATOR_ONLY"}</Badge>
           </div>
-          <p className="text-sm text-slate-500">
+          <p className="text-sm font-medium text-[#2B1233]/80 mt-1">
             Slug: <code>{biz.slug}</code> · {biz.profile?.category || "General"}
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 flex-wrap">
           <Link
             href={`/demo/${biz.slug}`}
             target="_blank"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 px-3 py-2 text-sm font-medium text-slate-800"
+            className="inline-flex items-center gap-1.5 rounded-[6px] border-2 border-[#2B1233] bg-[#B9A5F0] hover:bg-[#FF7A2F] px-3 py-2 text-sm font-bold text-[#2B1233]"
           >
-            <Smartphone className="h-4 w-4 text-emerald-600" />
+            <Smartphone className="h-4 w-4" />
             Launch Simulator
           </Link>
           <Link
             href={`/app/${biz.slug}/dashboard`}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 px-3 py-2 text-sm font-medium text-white"
+            className="inline-flex items-center gap-1.5 rounded-[6px] border-2 border-[#2B1233] bg-[#2B1233] hover:bg-[#FF7A2F] hover:text-[#2B1233] px-3 py-2 text-sm font-bold text-[#FBEFE6]"
           >
             Open in Support Mode
             <ExternalLink className="h-4 w-4" />
@@ -195,8 +197,8 @@ export default function SuperAdminBusinessDetailPage() {
         ].map(([label, val]) => (
           <Card key={String(label)}>
             <CardContent className="pt-4 pb-4">
-              <div className="text-xs text-slate-500">{label}</div>
-              <div className="text-xl font-bold text-slate-900">{val}</div>
+              <div className="text-xs font-bold uppercase text-[#2B1233]/75">{label}</div>
+              <div className="wf-display-num text-3xl text-[#2B1233] mt-1">{val}</div>
             </CardContent>
           </Card>
         ))}
@@ -258,14 +260,15 @@ export default function SuperAdminBusinessDetailPage() {
                 placeholder="Min 8 characters"
               />
             </div>
-            <div className="divide-y divide-slate-100">
+            <div className="divide-y-2 divide-[#2B1233]/15">
               {biz.members.map((m) => (
                 <div key={m.id} className="py-2.5 flex items-center justify-between gap-3">
                   <div>
-                    <div className="text-sm font-medium text-slate-900">
-                      {m.user.name} <Badge variant="default">{m.role}</Badge>
+                    <div className="text-sm font-bold text-[#2B1233] flex items-center gap-2">
+                      <span>{m.user.name}</span>
+                      <Badge variant="default">{m.role}</Badge>
                     </div>
-                    <div className="text-xs text-slate-500">{m.user.email}</div>
+                    <div className="text-xs font-medium text-[#2B1233]/75">{m.user.email}</div>
                   </div>
                   <Button
                     size="sm"
@@ -286,14 +289,14 @@ export default function SuperAdminBusinessDetailPage() {
         <CardHeader>
           <CardTitle>Recent Business Audit Logs</CardTitle>
         </CardHeader>
-        <CardContent className="divide-y divide-slate-100 p-0">
+        <CardContent className="divide-y-2 divide-[#2B1233]/15 p-0">
           {logs.length === 0 ? (
-            <div className="p-5 text-sm text-slate-500">No audit events recorded yet.</div>
+            <div className="p-5 text-sm font-medium">No audit events recorded yet.</div>
           ) : (
             logs.map((l) => (
               <div key={l.id} className="px-5 py-3 flex items-center justify-between text-xs">
-                <span className="font-medium text-slate-800">{l.action}</span>
-                <span className="text-slate-500">
+                <span className="font-bold text-[#2B1233]">{l.action}</span>
+                <span className="font-medium text-[#2B1233]/75">
                   {l.actor?.name || "System"} · {formatRelativeTime(l.createdAt)}
                 </span>
               </div>

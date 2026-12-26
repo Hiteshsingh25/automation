@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { MessageSquareCode, Lock, Mail } from "lucide-react";
+import { ArrowLeft, Lock, Mail } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input, Label } from "@/components/ui/fields";
 import { Button } from "@/components/ui/button";
@@ -50,91 +50,109 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-slate-50 px-4 py-10">
-      <div className="w-full max-w-md space-y-6">
-        <div className="text-center space-y-2">
-          <Link href="/" className="inline-flex items-center gap-2">
-            <div className="h-10 w-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center">
-              <MessageSquareCode className="h-5 w-5" />
-            </div>
-            <span className="text-xl font-bold text-slate-900">WaFlow SaaS</span>
-          </Link>
-          <p className="text-sm text-slate-500">
-            Sign in to Super Admin or your Business Workspace
-          </p>
+    <div className="min-h-screen flex flex-col justify-between bg-[#2B1233] text-[#FBEFE6]">
+      <header className="border-b-2 border-[#FBEFE6]/20 px-5 md:px-10 py-4 flex items-center justify-between">
+        <Link href="/" className="inline-flex items-center gap-2.5">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="4" fill="#FBEFE6" />
+            <rect x="5" y="6" width="14" height="10" rx="2" fill="#FF7A2F" />
+            <rect x="13" y="16" width="14" height="10" rx="2" fill="#2B1233" />
+          </svg>
+          <span className="font-bold text-xl text-[#FBEFE6]">WaFlow</span>
+        </Link>
+        <Link
+          href="/"
+          className="inline-flex items-center gap-1.5 text-sm font-bold text-[#FBEFE6] hover:text-[#FF7A2F]"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          Back to Landing
+        </Link>
+      </header>
+
+      <main className="flex-1 flex items-center justify-center px-4 py-10">
+        <div className="w-full max-w-md space-y-6">
+          <div className="space-y-2">
+            <span className="inline-block border-2 border-[#B9A5F0] bg-[#B9A5F0] text-[#2B1233] px-2.5 py-0.5 text-xs font-bold uppercase">
+              Phase 1: Demo / Simulator
+            </span>
+            <h1 className="wf-page-title text-5xl text-[#FBEFE6]">SIGN IN TO CONSOLE</h1>
+            <p className="text-sm text-[#FBEFE6]/85">
+              Access Super Admin or your isolated Business Workspace.
+            </p>
+          </div>
+
+          <Card className="bg-[#FBEFE6] shadow-[6px_6px_0_#FF7A2F]">
+            <CardHeader className="bg-[#B9A5F0]">
+              <CardTitle>Workspace Credentials</CardTitle>
+              <CardDescription className="text-[#2B1233]">
+                Enter your email and password or quick-fill a fictional demo account.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-5 bg-[#FBEFE6]">
+              {error && <Alert variant="error">{error}</Alert>}
+
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <div>
+                  <Label htmlFor="email">Email</Label>
+                  <div className="relative">
+                    <Mail className="h-4 w-4 text-[#2B1233]/60 absolute left-3 top-3" />
+                    <Input
+                      id="email"
+                      type="email"
+                      required
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="you@business.com"
+                      className="pl-9"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <Label htmlFor="password">Password</Label>
+                  <div className="relative">
+                    <Lock className="h-4 w-4 text-[#2B1233]/60 absolute left-3 top-3" />
+                    <Input
+                      id="password"
+                      type="password"
+                      required
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      placeholder="••••••••"
+                      className="pl-9"
+                    />
+                  </div>
+                </div>
+
+                <Button type="submit" className="w-full" disabled={loading}>
+                  {loading ? "Signing in..." : "Sign in"}
+                </Button>
+              </form>
+
+              <div className="pt-4 border-t-2 border-[#2B1233]/20 space-y-2.5">
+                <p className="text-xs font-bold uppercase tracking-wide text-[#2B1233]">
+                  Quick-fill seeded fictional demo accounts:
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {DEMO_ACCOUNTS.map((acc) => (
+                    <button
+                      key={acc.email}
+                      type="button"
+                      onClick={() => {
+                        setEmail(acc.email);
+                        setPassword(acc.pass);
+                      }}
+                      className="text-xs font-bold rounded-[6px] border-2 border-[#2B1233] bg-white hover:bg-[#B9A5F0] px-2.5 py-1 text-[#2B1233] cursor-pointer transition-colors"
+                    >
+                      {acc.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </CardContent>
+          </Card>
         </div>
-
-        <Card>
-          <CardHeader>
-            <CardTitle>Sign in</CardTitle>
-            <CardDescription>
-              Use your platform credentials or pick a seeded demo account below.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-5">
-            {error && <Alert variant="error">{error}</Alert>}
-
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div>
-                <Label htmlFor="email">Email</Label>
-                <div className="relative">
-                  <Mail className="h-4 w-4 text-slate-400 absolute left-3 top-2.5" />
-                  <Input
-                    id="email"
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="you@business.com"
-                    className="pl-9"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <Label htmlFor="password">Password</Label>
-                <div className="relative">
-                  <Lock className="h-4 w-4 text-slate-400 absolute left-3 top-2.5" />
-                  <Input
-                    id="password"
-                    type="password"
-                    required
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder="••••••••"
-                    className="pl-9"
-                  />
-                </div>
-              </div>
-
-              <Button type="submit" className="w-full" disabled={loading}>
-                {loading ? "Signing in..." : "Sign in"}
-              </Button>
-            </form>
-
-            <div className="pt-4 border-t border-slate-100 space-y-2">
-              <p className="text-xs font-medium text-slate-500">
-                Quick-fill seeded fictional demo accounts:
-              </p>
-              <div className="flex flex-wrap gap-1.5">
-                {DEMO_ACCOUNTS.map((acc) => (
-                  <button
-                    key={acc.email}
-                    type="button"
-                    onClick={() => {
-                      setEmail(acc.email);
-                      setPassword(acc.pass);
-                    }}
-                    className="text-xs rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 px-2.5 py-1 text-slate-700 cursor-pointer"
-                  >
-                    {acc.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
+      </main>
     </div>
   );
 }

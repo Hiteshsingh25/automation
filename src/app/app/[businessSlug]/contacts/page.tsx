@@ -115,8 +115,10 @@ export default function ContactsAndLeadsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">Contacts, Leads & Tickets</h1>
-        <p className="text-sm text-slate-500">
+        <h1 className="wf-page-title text-3xl sm:text-4xl text-[#2B1233]">
+          Contacts, Leads & Tickets
+        </h1>
+        <p className="text-sm font-medium text-[#2B1233]/80">
           Customer records, captured workflow leads, and support tickets for this business only.
         </p>
       </div>
@@ -124,7 +126,7 @@ export default function ContactsAndLeadsPage() {
       {error && <Alert variant="error">{error}</Alert>}
 
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           {[
             ["contacts", `Contacts (${contacts.length})`],
             ["leads", `Leads (${leads.length})`],
@@ -134,10 +136,10 @@ export default function ContactsAndLeadsPage() {
               key={key}
               onClick={() => setTab(key as "contacts" | "leads" | "tickets")}
               className={cn(
-                "rounded-lg px-3.5 py-2 text-sm font-medium cursor-pointer transition-colors",
+                "rounded-[6px] border-2 border-[#2B1233] px-3.5 py-2 text-sm font-bold cursor-pointer transition-colors",
                 tab === key
-                  ? "bg-emerald-600 text-white"
-                  : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-50"
+                  ? "bg-[#FF7A2F] text-[#2B1233]"
+                  : "bg-white text-[#2B1233] hover:bg-[#B9A5F0]"
               )}
             >
               {label}
@@ -147,7 +149,7 @@ export default function ContactsAndLeadsPage() {
 
         {tab === "contacts" && (
           <div className="relative w-full sm:w-64">
-            <Search className="h-4 w-4 text-slate-400 absolute left-3 top-2.5" />
+            <Search className="h-4 w-4 text-[#2B1233]/60 absolute left-3 top-3" />
             <Input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
@@ -162,7 +164,7 @@ export default function ContactsAndLeadsPage() {
         <div className="space-y-2.5">
           {contacts.length === 0 ? (
             <Card>
-              <CardContent className="py-10 text-center text-sm text-slate-500">
+              <CardContent className="py-10 text-center text-sm font-bold">
                 No contacts yet.
               </CardContent>
             </Card>
@@ -171,15 +173,15 @@ export default function ContactsAndLeadsPage() {
               <Card key={c.id}>
                 <CardContent className="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div>
-                    <div className="font-semibold text-sm text-slate-900">{c.name}</div>
-                    <div className="text-xs text-slate-500">
+                    <div className="font-bold text-sm text-[#2B1233]">{c.name}</div>
+                    <div className="text-xs font-mono text-[#2B1233]/75">
                       {c.phone} {c.email ? `· ${c.email}` : ""}
                     </div>
                   </div>
-                  <div className="flex items-center gap-2 text-xs text-slate-500">
+                  <div className="flex items-center gap-2 text-xs font-bold">
                     <Badge variant="default">{c._count.conversations} chats</Badge>
                     <Badge variant="info">{c._count.leads} leads</Badge>
-                    <span>{formatRelativeTime(c.updatedAt)}</span>
+                    <span className="text-[#2B1233]/70">{formatRelativeTime(c.updatedAt)}</span>
                   </div>
                 </CardContent>
               </Card>
@@ -192,7 +194,7 @@ export default function ContactsAndLeadsPage() {
         <div className="space-y-2.5">
           {leads.length === 0 ? (
             <Card>
-              <CardContent className="py-10 text-center text-sm text-slate-500">
+              <CardContent className="py-10 text-center text-sm font-bold">
                 No leads captured yet. Try the Lead Capture or Appointment Request workflow in the Simulator.
               </CardContent>
             </Card>
@@ -201,11 +203,13 @@ export default function ContactsAndLeadsPage() {
               <Card key={l.id}>
                 <CardContent className="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
-                    <div className="font-semibold text-sm text-slate-900">{l.name}</div>
-                    <div className="text-xs text-slate-500">
+                    <div className="font-bold text-sm text-[#2B1233]">{l.name}</div>
+                    <div className="text-xs font-medium text-[#2B1233]/75">
                       {l.phone} {l.email ? `· ${l.email}` : ""} · {formatRelativeTime(l.createdAt)}
                     </div>
-                    <p className="text-sm text-slate-700 mt-1">Interest: {l.interest}</p>
+                    <p className="text-sm font-medium text-[#2B1233] mt-1">
+                      Interest: {l.interest}
+                    </p>
                   </div>
                   <Select
                     value={l.status}
@@ -228,7 +232,7 @@ export default function ContactsAndLeadsPage() {
         <div className="space-y-2.5">
           {tickets.length === 0 ? (
             <Card>
-              <CardContent className="py-10 text-center text-sm text-slate-500">
+              <CardContent className="py-10 text-center text-sm font-bold">
                 No support tickets created yet.
               </CardContent>
             </Card>
@@ -238,13 +242,13 @@ export default function ContactsAndLeadsPage() {
                 <CardContent className="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="font-semibold text-sm text-slate-900">{t.subject}</span>
+                      <span className="font-bold text-sm text-[#2B1233]">{t.subject}</span>
                       <Badge variant="warning">{t.priority}</Badge>
                     </div>
-                    <div className="text-xs text-slate-500">
+                    <div className="text-xs font-medium text-[#2B1233]/75">
                       {t.contact?.name || "Customer"} · {formatRelativeTime(t.createdAt)}
                     </div>
-                    <p className="text-sm text-slate-700 mt-1">{t.description}</p>
+                    <p className="text-sm font-medium text-[#2B1233] mt-1">{t.description}</p>
                   </div>
                   <Select
                     value={t.status}
