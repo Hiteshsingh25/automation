@@ -8,6 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input, Label } from "@/components/ui/fields";
 import { Button } from "@/components/ui/button";
 import { Alert } from "@/components/ui/alert";
+import { ComuniLogo } from "@/components/ui/ComuniLogo";
 
 const DEMO_ACCOUNTS = [
   { label: "Super Admin", email: "admin@demo.local", pass: "DemoAdmin123!" },
@@ -53,12 +54,7 @@ export default function LoginPage() {
     <div className="min-h-screen flex flex-col justify-between bg-[#2B1233] text-[#FBEFE6]">
       <header className="border-b-2 border-[#FBEFE6]/20 px-5 md:px-10 py-4 flex items-center justify-between">
         <Link href="/" className="inline-flex items-center gap-2.5">
-          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-            <rect width="32" height="32" rx="4" fill="#FBEFE6" />
-            <rect x="5" y="6" width="14" height="10" rx="2" fill="#FF7A2F" />
-            <rect x="13" y="16" width="14" height="10" rx="2" fill="#2B1233" />
-          </svg>
-          <span className="font-bold text-xl text-[#FBEFE6]">WaFlow</span>
+          <ComuniLogo size="md" />
         </Link>
         <Link
           href="/"

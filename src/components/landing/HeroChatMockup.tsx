@@ -43,7 +43,7 @@ export function HeroChatMockup() {
   return (
     <div
       className="rounded-[16px] border-2 border-[#FBEFE6] bg-[#FBEFE6] text-[#2B1233] overflow-hidden"
-      aria-label="Sample WaFlow simulator conversation"
+      aria-label="Sample Comuni simulator conversation"
     >
       {/* Header */}
       <div className="bg-[#2B1233] text-[#FBEFE6] px-5 py-4 border-b-2 border-[#2B1233] flex items-center justify-between gap-3">

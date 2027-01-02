@@ -4,6 +4,7 @@ import { LenisProvider } from "@/components/landing/LenisProvider";
 import { LandingNavbar } from "@/components/landing/LandingNavbar";
 import { HeroChatMockup } from "@/components/landing/HeroChatMockup";
 import { FeaturesSection } from "@/components/landing/FeaturesSection";
+import { ComuniLogo } from "@/components/ui/ComuniLogo";
 
 const DEMO_CARDS = [
   {
@@ -297,20 +298,7 @@ export default function HomePage() {
         <div className="wf-container flex flex-col md:flex-row md:items-center justify-between gap-8">
           <div className="space-y-2 max-w-md">
             <div className="flex items-center gap-2.5">
-              <svg
-                width="28"
-                height="28"
-                viewBox="0 0 32 32"
-                fill="none"
-                aria-hidden="true"
-                className="shrink-0"
-              >
-                <rect width="32" height="32" rx="4" fill="#FBEFE6" />
-                <rect x="5" y="6" width="14" height="10" rx="2" fill="#FF7A2F" />
-                <rect x="13" y="16" width="14" height="10" rx="2" fill="#2B1233" />
-                <rect x="16" y="19.5" width="8" height="3" fill="#B9A5F0" />
-              </svg>
-              <span className="font-bold text-lg text-[#FBEFE6]">WaFlow</span>
+              <ComuniLogo size="md" />
             </div>
             <p className="text-sm text-[#FBEFE6]">
               Multi-tenant business automation workspaces with grounded AI, deterministic

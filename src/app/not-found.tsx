@@ -13,7 +13,7 @@ export default function NotFoundPage() {
         </p>
         <div className="flex flex-wrap justify-center gap-4 pt-2">
           <Link href="/" className="wf-btn-primary px-6 py-3 text-sm">
-            Back to WaFlow Home
+            Back to Comuni Home
           </Link>
           <Link href="/login" className="wf-btn-outline-plum px-6 py-3 text-sm">
             Sign in to Console

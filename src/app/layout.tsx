@@ -16,18 +16,18 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "WaFlow — Multi-Tenant WhatsApp Automation Platform",
+  title: "Comuni — Multi-Tenant WhatsApp Automation Platform",
   description:
     "Set up each business once: isolated knowledge, tone, workflows, and live human takeover. Test every conversation in the Phase 1 Demo Simulator before Phase 2 Cloud API.",
   openGraph: {
-    title: "WaFlow — Replies On. Humans In Charge.",
+    title: "Comuni — Replies On. Humans In Charge.",
     description:
       "Multi-tenant WhatsApp automation platform with isolated business workspaces, grounded AI, deterministic workflows, and live human takeover.",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "WaFlow — Replies On. Humans In Charge.",
+    title: "Comuni — Replies On. Humans In Charge.",
     description:
       "Configure isolated business workspaces and test every reply in the Phase 1 Demo Simulator.",
   },

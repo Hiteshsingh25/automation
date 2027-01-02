@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
+import { ComuniLogo } from "@/components/ui/ComuniLogo";
 
 export function LandingNavbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -14,24 +15,9 @@ export function LandingNavbar() {
           <Link
             href="/"
             className="inline-flex items-center gap-2.5 shrink-0"
-            aria-label="WaFlow Home"
+            aria-label="Comuni Home"
           >
-            <svg
-              width="32"
-              height="32"
-              viewBox="0 0 32 32"
-              fill="none"
-              aria-hidden="true"
-              className="shrink-0"
-            >
-              <rect width="32" height="32" rx="4" fill="#FBEFE6" />
-              <rect x="5" y="6" width="14" height="10" rx="2" fill="#FF7A2F" />
-              <rect x="13" y="16" width="14" height="10" rx="2" fill="#2B1233" />
-              <rect x="16" y="19.5" width="8" height="3" fill="#B9A5F0" />
-            </svg>
-            <span className="font-bold text-xl tracking-tight text-[#FBEFE6]">
-              WaFlow
-            </span>
+            <ComuniLogo size="md" />
           </Link>
 
           <span className="hidden sm:inline-block border-2 border-[#B9A5F0] bg-[#B9A5F0] text-[#2B1233] px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide whitespace-nowrap">

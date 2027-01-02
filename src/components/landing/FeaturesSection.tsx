@@ -36,7 +36,7 @@ export function FeaturesSection() {
           </div>
 
           <div className="lg:col-span-7">
-            {/* Accurate HTML Replica of WaFlow Tenant Workspace Isolation */}
+            {/* Accurate HTML Replica of Comuni Tenant Workspace Isolation */}
             <div
               className="border-2 border-[#2B1233] bg-[#2B1233] text-[#FBEFE6] p-4 sm:p-6"
               aria-label="Workspace isolation interface preview"

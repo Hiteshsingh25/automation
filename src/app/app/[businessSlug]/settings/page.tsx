@@ -62,7 +62,7 @@ export default function BusinessSettingsPage() {
 
   const [testMode, setTestMode] = useState<"template" | "text">("template");
   const [testText, setTestText] = useState(
-    "Hello from WaFlow Phase 2 test connection!"
+    "Hello from Comuni Phase 2 test connection!"
   );
   const [sendingTest, setSendingTest] = useState(false);
 

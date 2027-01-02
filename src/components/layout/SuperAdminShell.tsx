@@ -14,6 +14,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { ComuniLogo } from "@/components/ui/ComuniLogo";
 import { Badge } from "@/components/ui/badge";
 
 export function SuperAdminShell({
@@ -47,12 +48,8 @@ export function SuperAdminShell({
       {/* Mobile Header */}
       <div className="lg:hidden flex items-center justify-between bg-[#2B1233] text-[#FBEFE6] border-b-2 border-[#2B1233] px-4 py-3">
         <div className="flex items-center gap-2.5">
-          <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-            <rect width="32" height="32" rx="4" fill="#FBEFE6" />
-            <rect x="5" y="6" width="14" height="10" rx="2" fill="#FF7A2F" />
-            <rect x="13" y="16" width="14" height="10" rx="2" fill="#2B1233" />
-          </svg>
-          <span className="font-bold text-sm">WaFlow Super Admin</span>
+          <ComuniLogo size="sm" />
+          <span className="font-bold text-sm">Super Admin</span>
         </div>
         <button
           onClick={() => setMobileOpen((v) => !v)}
@@ -71,16 +68,9 @@ export function SuperAdminShell({
         )}
       >
         <div className="hidden lg:flex items-center gap-2.5 px-5 py-5 border-b-2 border-[#FBEFE6]/20">
-          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-            <rect width="32" height="32" rx="4" fill="#FBEFE6" />
-            <rect x="5" y="6" width="14" height="10" rx="2" fill="#FF7A2F" />
-            <rect x="13" y="16" width="14" height="10" rx="2" fill="#2B1233" />
-          </svg>
-          <div>
-            <div className="font-bold text-sm text-[#FBEFE6]">WaFlow Platform</div>
-            <div className="text-[11px] font-bold uppercase text-[#B9A5F0]">
-              Super Admin
-            </div>
+          <ComuniLogo size="md" />
+          <div className="text-[11px] font-bold uppercase text-[#B9A5F0]">
+            Super Admin
           </div>
         </div>
 

@@ -340,7 +340,7 @@ export default function DemoSimulatorPage() {
             </div>
           </aside>
 
-          {/* Right Panel: WaFlow Bold Blocks Chat Window */}
+          {/* Right Panel: Comuni Bold Blocks Chat Window */}
           <section className="md:col-span-8 flex flex-col bg-[#FBEFE6]">
             {/* Chat Header */}
             <div className="px-4 py-3.5 bg-[#2B1233] text-[#FBEFE6] border-b-2 border-[#2B1233] flex items-center justify-between gap-3">
